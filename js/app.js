@@ -144,6 +144,7 @@
   });
 
   var RESET_ALLOWED = ['bronshtein.adam@gmail.com','bronshtein.aa@gmail.com'];
+  function canSeeList(){ return canReset(); }
   function canReset(){ return store.mode==='demo' || (store.user && RESET_ALLOWED.indexOf((store.user.email||'').toLowerCase())>=0); }
   function myName() {
     return (store.user && store.user.displayName) || t('you');
@@ -234,7 +235,7 @@
 
   function renderBaselineItem(item) {
     var li = el('li', 'chip');
-    var inWeek = Logic.findDuplicate(state.week, item.name);
+    var inWeek = canSeeList() ? Logic.findDuplicate(state.week, item.name) : null;
     if (inWeek) li.classList.add('selected');
     li.addEventListener('click', function (e) { if (e.target.tagName !== 'BUTTON' && e.target.type !== 'checkbox') check.click(); });
     var check = document.createElement('input');
@@ -242,6 +243,7 @@
     check.checked = !!inWeek;
     check.setAttribute('aria-label', 'Add ' + item.name + ' to this week');
     check.addEventListener('change', function () {
+      if (!canSeeList()) { if (addToWeek(item.name)) toast('✓'); check.checked = false; return; }
       if (check.checked) addToWeek(item.name);
       else if (inWeek) store.removeWeekItem(inWeek.id);
     });
@@ -267,6 +269,7 @@
     var done = state.week.filter(function (i) { return i.done; });
     els.weekList.replaceChildren.apply(els.weekList, open.map(renderWeekItem));
     els.doneList.replaceChildren.apply(els.doneList, done.map(renderWeekItem));
+    $('week-section').hidden = !canSeeList();
     els.weekEmpty.hidden = state.week.length > 0;
     els.doneHeading.hidden = done.length === 0;
     els.baselineList.replaceChildren.apply(
@@ -324,6 +327,8 @@
         : t('signInPrompt');
       els.authButton.textContent = user ? t('signOut') : t('signIn');
       els.resetWeek.hidden = !canReset();
+      $('week-section').hidden = !canSeeList();
+      render(state);
     });
   }
 
@@ -334,8 +339,9 @@
     e.preventDefault(); installPrompt = e;
     $('install-button').hidden = false;
   });
+  if (!window.matchMedia('(display-mode: standalone)').matches) $('install-button').hidden = false;
   $('install-button').addEventListener('click', function () {
-    if (!installPrompt) return;
+    if (!installPrompt) { toast('Chrome ⋮ → Add to Home screen'); return; }
     installPrompt.prompt();
     installPrompt.userChoice.then(function () { installPrompt = null; $('install-button').hidden = true; });
   });
