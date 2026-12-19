@@ -12,8 +12,9 @@
 </head>
 <body>
 <header class="app-header">
-  <h1>Family Groceries</h1>
+  <h1 id="app-title">Family Groceries</h1>
   <span id="mode-badge" class="badge">…</span>
+  <span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="he">עב</button></span>
 </header>
 
 <div id="auth-bar" class="auth-bar" hidden>
@@ -31,7 +32,7 @@
       <input id="add-input" type="text" dir="auto" maxlength="60"
              placeholder="Add something else… (e.g. birthday candles)"
              aria-label="Add an item">
-      <button type="submit" class="primary">Add</button>
+      <button type="submit" class="primary" id="add-button">Add</button>
     </form>
     <p id="toast" role="status" aria-live="polite"></p>
     <ul id="week-list" class="item-list"></ul>
@@ -46,18 +47,18 @@
       <h2 id="baseline-heading">Baseline — every week</h2>
       <button id="edit-baseline" type="button" class="ghost">Edit</button>
     </div>
-    <p class="hint">Tap a checkbox to put it on this week's list. Tap again to take it off.</p>
+    <p class="hint" id="baseline-hint">Tap a checkbox to put it on this week's list. Tap again to take it off.</p>
     <ul id="baseline-list" class="item-list"></ul>
     <form id="baseline-add-form" autocomplete="off" hidden>
       <input id="baseline-add-input" type="text" dir="auto" maxlength="60"
              placeholder="New baseline item…" aria-label="New baseline item">
-      <button type="submit" class="primary">Add to baseline</button>
+      <button type="submit" class="primary" id="baseline-add-button">Add to baseline</button>
     </form>
   </section>
 </main>
 
 <footer>
-  <p>Free &amp; open source · <span id="footer-mode"></span></p>
+  <p><span id="footer-text">Free &amp; open source</span> · <span id="footer-mode"></span></p>
 </footer>
 
 <script src="firebase-config.js"></script>

@@ -17,8 +17,108 @@
     editBaseline: $('edit-baseline'), resetWeek: $('reset-week')
   };
 
+
+  // ── Languages: English / Russian / Hebrew ────────────────────────────────
+  var STR = {
+    en: { title:'Family Groceries', signIn:'Sign in with Google', signOut:'Sign out',
+      signInPrompt:'Sign in to see the shared list.', signedInAs:'Signed in as ',
+      thisWeek:'This week', newWeek:'New week', addPlaceholder:'Add something else… (e.g. birthday candles)',
+      add:'Add', weekEmpty:'Nothing yet — tick things from the baseline below, or add your own.',
+      done:'Done', baseline:'Baseline — every week', edit:'Edit',
+      baselineHint:"Tap a checkbox to put it on this week's list. Tap again to take it off.",
+      baselinePlaceholder:'New baseline item…', addToBaseline:'Add to baseline',
+      footer:'Free & open source', demo:'Demo', live:'Live',
+      demoFooter:'Demo mode — saved on this phone only.',
+      liveFooter:'Live — synced with the family.',
+      alreadyList:'Already on the list: ', alreadyBaseline:'Already in the baseline: ',
+      weekEmptyToast:'This week is already empty.',
+      confirmReset:"Start a new week? This clears this week's list for everyone. The baseline stays.",
+      newWeekStarted:'New week started.', signInFailed:'Sign-in failed — try again.', you:'You' },
+    ru: { title:'Семейные продукты', signIn:'Войти через Google', signOut:'Выйти',
+      signInPrompt:'Войдите, чтобы видеть общий список.', signedInAs:'Вы вошли как ',
+      thisWeek:'На этой неделе', newWeek:'Новая неделя', addPlaceholder:'Добавить что-то ещё… (например, свечи)',
+      add:'Добавить', weekEmpty:'Пока пусто — отметьте продукты из списка ниже или добавьте свои.',
+      done:'Куплено', baseline:'Обычные продукты — каждую неделю', edit:'Изменить',
+      baselineHint:'Нажмите на квадратик, чтобы добавить продукт в список на эту неделю. Нажмите ещё раз, чтобы убрать.',
+      baselinePlaceholder:'Новый обычный продукт…', addToBaseline:'Добавить в обычные',
+      footer:'Бесплатно и открыто', demo:'Демо', live:'Онлайн',
+      demoFooter:'Демо — сохраняется только на этом телефоне.',
+      liveFooter:'Онлайн — общий список всей семьи.',
+      alreadyList:'Уже есть в списке: ', alreadyBaseline:'Уже есть в обычных: ',
+      weekEmptyToast:'Список на эту неделю уже пуст.',
+      confirmReset:'Начать новую неделю? Список на эту неделю очистится у всех. Обычные продукты останутся.',
+      newWeekStarted:'Новая неделя началась.', signInFailed:'Не удалось войти — попробуйте ещё раз.', you:'Вы' },
+    he: { title:'קניות משפחתיות', signIn:'התחברות עם Google', signOut:'התנתקות',
+      signInPrompt:'התחברו כדי לראות את הרשימה המשותפת.', signedInAs:'מחובר בתור ',
+      thisWeek:'השבוע', newWeek:'שבוע חדש', addPlaceholder:'להוסיף משהו אחר… (למשל נרות יום הולדת)',
+      add:'הוספה', weekEmpty:'עוד אין כלום — סמנו מהרשימה הקבועה למטה או הוסיפו משלכם.',
+      done:'נקנה', baseline:'רשימה קבועה — כל שבוע', edit:'עריכה',
+      baselineHint:'לחצו על התיבה כדי להוסיף לרשימת השבוע. לחצו שוב כדי להסיר.',
+      baselinePlaceholder:'פריט קבוע חדש…', addToBaseline:'הוספה לרשימה הקבועה',
+      footer:'חינם וקוד פתוח', demo:'דמו', live:'חי',
+      demoFooter:'מצב דמו — נשמר רק בטלפון הזה.',
+      liveFooter:'חי — מסונכרן עם המשפחה.',
+      alreadyList:'כבר ברשימה: ', alreadyBaseline:'כבר ברשימה הקבועה: ',
+      weekEmptyToast:'רשימת השבוע כבר ריקה.',
+      confirmReset:'להתחיל שבוע חדש? רשימת השבוע תימחק לכולם. הרשימה הקבועה נשארת.',
+      newWeekStarted:'שבוע חדש התחיל.', signInFailed:'ההתחברות נכשלה — נסו שוב.', you:'אתה' }
+  };
+  // Display names for the seeded baseline, per language (stored name stays English).
+  var ITEM_NAMES = {
+    milk:{ru:'Молоко',he:'חלב'}, eggs:{ru:'Яйца',he:'ביצים'}, bread:{ru:'Хлеб',he:'לחם'},
+    cheese:{ru:'Сыр',he:'גבינה'}, yogurt:{ru:'Йогурт',he:'יוגורט'}, chicken:{ru:'Курица',he:'עוף'},
+    rice:{ru:'Рис',he:'אורז'}, pasta:{ru:'Макароны',he:'פסטה'}, tomatoes:{ru:'Помидоры',he:'עגבניות'},
+    cucumbers:{ru:'Огурцы',he:'מלפפונים'}, onions:{ru:'Лук',he:'בצל'}, potatoes:{ru:'Картошка',he:'תפוחי אדמה'},
+    apples:{ru:'Яблоки',he:'תפוחים'}, bananas:{ru:'Бананы',he:'בננות'}, coffee:{ru:'Кофе',he:'קפה'},
+    'toilet paper':{ru:'Туалетная бумага',he:'נייר טואלט'}, 'dish soap':{ru:'Средство для посуды',he:'סבון כלים'},
+    'laundry detergent':{ru:'Стиральный порошок',he:'אבקת כביסה'}
+  };
+  var lang = localStorage.getItem('fg-lang') ||
+    ((navigator.language || 'en').slice(0,2) === 'ru' ? 'ru' :
+     (navigator.language || 'en').slice(0,2) === 'he' ? 'he' : 'en');
+  function t(k) { return (STR[lang] && STR[lang][k]) || STR.en[k] || k; }
+  function displayName(name) {
+    var key = Logic.itemKey(name);
+    return (ITEM_NAMES[key] && ITEM_NAMES[key][lang]) || name;
+  }
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+    document.title = t('title');
+    $('app-title').textContent = t('title');
+    $('week-heading').textContent = t('thisWeek');
+    els.resetWeek.textContent = t('newWeek');
+    els.addInput.placeholder = t('addPlaceholder');
+    $('add-button').textContent = t('add');
+    els.weekEmpty.textContent = t('weekEmpty');
+    els.doneHeading.textContent = t('done');
+    $('baseline-heading').textContent = t('baseline');
+    els.editBaseline.textContent = editingBaseline ? t('done') : t('edit');
+    $('baseline-hint').textContent = t('baselineHint');
+    els.baselineAddInput.placeholder = t('baselinePlaceholder');
+    $('baseline-add-button').textContent = t('addToBaseline');
+    $('footer-text').textContent = t('footer');
+    els.badge.textContent = store.mode === 'demo' ? t('demo') : t('live');
+    els.footerMode.textContent = store.mode === 'demo' ? t('demoFooter') : t('liveFooter');
+    if (store.mode !== 'demo') {
+      els.authStatus.textContent = store.user ? t('signedInAs') + store.user.displayName : t('signInPrompt');
+      els.authButton.textContent = store.user ? t('signOut') : t('signIn');
+    }
+    document.querySelectorAll('[data-lang]').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+    render(state);
+  }
+  document.querySelectorAll('[data-lang]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      lang = b.dataset.lang;
+      localStorage.setItem('fg-lang', lang);
+      applyLang();
+    });
+  });
+
   function myName() {
-    return (store.user && store.user.displayName) || 'You';
+    return (store.user && store.user.displayName) || t('you');
   }
   function toast(msg) {
     els.toast.textContent = msg;
@@ -40,7 +140,7 @@
     if (!clean) return false;
     var dup = Logic.findDuplicate(state.week, clean);
     if (dup) {
-      toast('Already on the list: ' + dup.name);
+      toast(t('alreadyList') + displayName(dup.name));
       flashItem(dup.id);
       return false;
     }
@@ -71,7 +171,7 @@
     });
     li.appendChild(check);
 
-    var name = el('span', 'item-name', item.name);
+    var name = el('span', 'item-name', displayName(item.name));
     name.dir = 'auto';
     li.appendChild(name);
 
@@ -116,7 +216,7 @@
     });
     li.appendChild(check);
 
-    var name = el('span', 'item-name', item.name);
+    var name = el('span', 'item-name', displayName(item.name));
     name.dir = 'auto';
     li.appendChild(name);
 
@@ -153,46 +253,48 @@
     var clean = els.baselineAddInput.value.trim().replace(/\s+/g, ' ');
     if (!clean) return;
     var dup = Logic.findDuplicate(state.baseline, clean);
-    if (dup) { toast('Already in the baseline: ' + dup.name); return; }
+    if (dup) { toast(t('alreadyBaseline') + displayName(dup.name)); return; }
     store.addBaselineItem({ id: store.uid(), name: clean });
     els.baselineAddInput.value = '';
   });
   els.editBaseline.addEventListener('click', function () {
     editingBaseline = !editingBaseline;
-    els.editBaseline.textContent = editingBaseline ? 'Done' : 'Edit';
+    els.editBaseline.textContent = editingBaseline ? t('done') : t('edit');
     els.baselineAddForm.hidden = !editingBaseline;
     render(state);
   });
   els.resetWeek.addEventListener('click', function () {
-    if (!state.week.length) { toast('This week is already empty.'); return; }
-    if (confirm('Start a new week? This clears this week\'s list for everyone. The baseline stays.')) {
+    if (!state.week.length) { toast(t('weekEmptyToast')); return; }
+    if (confirm(t('confirmReset'))) {
       store.resetWeek();
-      toast('New week started.');
+      toast(t('newWeekStarted'));
     }
   });
 
   // ── Mode / auth ───────────────────────────────────────────────────────────
   if (store.mode === 'demo') {
-    els.badge.textContent = 'Demo';
+    els.badge.textContent = t('demo');
     els.badge.classList.add('demo');
-    els.footerMode.textContent = 'Demo mode — saved on this phone only. Add your Firebase config to share with the family.';
+    els.footerMode.textContent = t('demoFooter');
     store.init(render);
   } else {
-    els.badge.textContent = 'Live';
-    els.footerMode.textContent = 'Live — synced with the family.';
+    els.badge.textContent = t('live');
+    els.footerMode.textContent = t('liveFooter');
     els.authBar.hidden = false;
-    els.authStatus.textContent = 'Sign in to see the shared list.';
+    els.authStatus.textContent = t('signInPrompt');
     els.authButton.addEventListener('click', function () {
       if (store.user) store.signOut();
-      else store.signIn().catch(function () { toast('Sign-in failed — try again.'); });
+      else store.signIn().catch(function () { toast(t('signInFailed')); });
     });
     store.init(render, function (user) {
       els.authStatus.textContent = user
-        ? 'Signed in as ' + user.displayName
-        : 'Sign in to see the shared list.';
-      els.authButton.textContent = user ? 'Sign out' : 'Sign in with Google';
+        ? t('signedInAs') + user.displayName
+        : t('signInPrompt');
+      els.authButton.textContent = user ? t('signOut') : t('signIn');
     });
   }
+
+  applyLang();
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(function () {});

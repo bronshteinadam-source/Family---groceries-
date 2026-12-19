@@ -67,3 +67,10 @@ check('default baseline has no internal duplicates', () => {
 });
 
 console.log(`\nAll ${passed} tests passed.`);
+
+// Russian merges with English/Hebrew
+const assert2 = require('assert');
+assert2.strictEqual(itemKey('Молоко'), 'milk');
+assert2.ok(findDuplicate([{name:'Milk'}], 'молоко'));
+assert2.ok(findDuplicate([{name:'Хлеб'}], 'לחם'));
+console.log('ok - Russian synonyms merge');

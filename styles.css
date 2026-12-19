@@ -103,3 +103,7 @@ footer {
   .badge { background: #1d3a28; color: #9fe3b6; }
   .badge.demo { background: #4a3d10; color: #ffd970; }
 }
+
+.lang-switch{display:inline-flex;gap:4px;margin-inline-start:auto}
+.lang-switch button{padding:6px 10px;border-radius:999px;border:1px solid var(--border,#ccc);background:transparent;font:inherit;cursor:pointer}
+.lang-switch button.active{background:#1e7d46;color:#fff;border-color:#1e7d46}

@@ -6,7 +6,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  // Hebrew/English synonyms -> canonical English key.
+  // Hebrew/English/Russian synonyms -> canonical English key.
   var SYNONYMS = {
     'milk': 'milk', 'חלב': 'milk',
     'egg': 'eggs', 'eggs': 'eggs', 'ביצה': 'eggs', 'ביצים': 'eggs',
@@ -50,7 +50,18 @@
     'shampoo': 'shampoo', 'שמפו': 'shampoo',
     'toothpaste': 'toothpaste', 'משחת שיניים': 'toothpaste',
     'paper towels': 'paper towels', 'מגבות נייר': 'paper towels',
-    'trash bags': 'trash bags', 'שקיות זבל': 'trash bags'
+    'trash bags': 'trash bags', 'שקיות זבל': 'trash bags',
+    'молоко': 'milk', 'яйцо': 'eggs', 'яйца': 'eggs', 'хлеб': 'bread',
+    'сыр': 'cheese', 'йогурт': 'yogurt', 'курица': 'chicken', 'рис': 'rice',
+    'макароны': 'pasta', 'паста': 'pasta', 'помидор': 'tomatoes', 'помидоры': 'tomatoes',
+    'огурец': 'cucumbers', 'огурцы': 'cucumbers', 'лук': 'onions',
+    'картошка': 'potatoes', 'картофель': 'potatoes', 'яблоко': 'apples', 'яблоки': 'apples',
+    'банан': 'bananas', 'бананы': 'bananas', 'кофе': 'coffee',
+    'туалетная бумага': 'toilet paper', 'масло': 'butter', 'сахар': 'sugar',
+    'соль': 'salt', 'мука': 'flour', 'вода': 'water', 'мясо': 'meat', 'рыба': 'fish',
+    'морковь': 'carrots', 'перец': 'peppers', 'лимон': 'lemons', 'апельсин': 'oranges',
+    'чеснок': 'garlic', 'мёд': 'honey', 'мед': 'honey', 'шоколад': 'chocolate',
+    'шампунь': 'shampoo', 'зубная паста': 'toothpaste'
   };
 
   function normalizeName(name) {
