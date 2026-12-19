@@ -91,3 +91,4 @@ form input[type="text"]{padding:14px 18px;padding-inline-end:60px;font-size:1.05
 #expense-form button.primary{position:static;translate:none;flex:none}
 li.expense .expense-date{flex:1;color:var(--muted);font-weight:650}
 li.expense .expense-amount{font-weight:850}
+li.chip.new-item{background:#fff3c4!important;border:2.5px solid #f5b301!important;z-index:2}
