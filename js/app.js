@@ -22,7 +22,7 @@
   // ── Languages: English / Russian / Hebrew ────────────────────────────────
   var STR = {
     en: { title:'🛒 Groceries', signIn:'Sign in', signOut:'Sign out',
-      signInPrompt:'', signedInAs:'',
+      signInPrompt:'First tap Sign in 👇 Choose your Gmail. No new account, no phone needed.', signedInAs:'',
       thisWeek:'🛒 List', newWeek:'New week', addPlaceholder:'Add…',
       add:'↑', weekEmpty:'Empty — tap below 👇',
       done:'✓', baseline:'👇 Tap to add', edit:'✏️',
@@ -35,8 +35,8 @@
       weekEmptyToast:'This week is already empty.',
       confirmReset:"Start a new week? This clears this week's list for everyone. The baseline stays.",
       newWeekStarted:'New week started.', signInFailed:'Sign-in failed — try again.', you:'You' },
-    ru: { title:'🛒 Продукты', signIn:'Войти', signOut:'Выйти',
-      signInPrompt:'', signedInAs:'',
+    ru: { title:'🛒 Покупки', signIn:'Войти', signOut:'Выйти',
+      signInPrompt:'Сначала нажмите «Войти» 👇 Выберите свою почту Gmail. Новый аккаунт и телефон не нужны.', signedInAs:'',
       thisWeek:'🛒 Список', newWeek:'Новая неделя', addPlaceholder:'Добавить…',
       add:'↑', weekEmpty:'Пусто — нажмите ниже 👇',
       done:'✓', baseline:'👇 Нажмите', edit:'✏️',
@@ -50,7 +50,7 @@
       confirmReset:'Начать новую неделю? Список на эту неделю очистится у всех. Обычные продукты останутся.',
       newWeekStarted:'Новая неделя началась.', signInFailed:'Не удалось войти — попробуйте ещё раз.', you:'Вы' },
     he: { title:'🛒 קניות', signIn:'התחברות', signOut:'התנתקות',
-      signInPrompt:'', signedInAs:'',
+      signInPrompt:'קודם לחצו «התחברות» 👇 בחרו את המייל שלכם. לא צריך חשבון חדש ולא טלפון.', signedInAs:'',
       thisWeek:'🛒 רשימה', newWeek:'שבוע חדש', addPlaceholder:'להוסיף…',
       add:'↑', weekEmpty:'ריק — לחצו למטה 👇',
       done:'✓', baseline:'👇 לחצו להוספה', edit:'✏️',
@@ -94,7 +94,9 @@
     'lettuce':{ru:'Салат',he:'חסה'},
     'laundry liquid':{ru:'Гель для стирки',he:'נוזל כביסה'}
   };
-  var lang = localStorage.getItem('fg-lang');
+  var langParam = new URLSearchParams(location.search).get('lang');
+  var lang = (langParam === 'ru' || langParam === 'he') ? langParam : localStorage.getItem('fg-lang');
+  if (langParam === 'ru' || langParam === 'he') localStorage.setItem('fg-lang', langParam);
   if (lang !== 'ru' && lang !== 'he')
     lang = (navigator.language || '').slice(0,2) === 'ru' ? 'ru' : 'he';
   function t(k) { return (STR[lang] && STR[lang][k]) || STR.en[k] || k; }
@@ -346,6 +348,9 @@
     document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
     document.title = t('title');
     $('app-title').textContent = t('title');
+    document.title = lang==='ru' ? 'Покупки' : 'קניות';
+    var mf = document.getElementById('app-manifest');
+    if (mf) mf.href = lang==='ru' ? 'manifest-ru.webmanifest' : 'manifest.webmanifest';
     $('week-heading').textContent = t('thisWeek');
     els.resetWeek.textContent = '🔄 ' + t('newWeek');
     els.resetWeek.hidden = !canReset();
@@ -356,11 +361,10 @@
     $('baseline-heading').textContent = t('baseline');
     els.editBaseline.textContent = editingBaseline ? t('done') : t('edit');
     $('baseline-hint').textContent = t('baselineHint');
+    $('footer-text').textContent = lang==='ru' ? 'Создано Адамом 🛒' : 'נוצר על ידי אדם 🛒';
     els.baselineAddInput.placeholder = t('baselinePlaceholder');
     $('baseline-add-button').textContent = t('addToBaseline');
-    $('footer-text').textContent = t('footer');
     els.badge.textContent = store.mode === 'demo' ? t('demo') : t('live');
-    els.footerMode.textContent = store.mode === 'demo' ? t('demoFooter') : t('liveFooter');
     if (store.mode !== 'demo') {
       els.authStatus.textContent = store.user ? (store.user.displayName || '').split(' ')[0] : t('signInPrompt');
       els.authButton.textContent = store.user ? t('signOut') : t('signIn');
@@ -750,7 +754,7 @@
     els.badge.textContent = t('live');
     
     els.authBar.hidden = false;
-    els.authStatus.textContent = t('signInPrompt');
+    els.authStatus.textContent = '';
     els.authButton.addEventListener('click', function () {
       if (store.user) store.signOut();
       else store.signIn().catch(function () { toast(t('signInFailed')); });
@@ -761,6 +765,7 @@
         : t('signInPrompt');
       els.authButton.textContent = t('signIn');
       els.authButton.hidden = !!user;
+      document.body.classList.toggle('signed-out', !user);
       els.resetWeek.hidden = !canReset();
       $('week-section').hidden = !canSeeList();
       if (!canEdit()) { editingBaseline=false; els.baselineAddForm.hidden=true; els.editBaseline.textContent=t('edit'); }
@@ -777,7 +782,7 @@
   });
   if (!window.matchMedia('(display-mode: standalone)').matches) $('install-button').hidden = false;
   $('install-button').addEventListener('click', function () {
-    if (!installPrompt) { toast('Chrome ⋮ → Add to Home screen'); return; }
+    if (!installPrompt) { toast(lang==='ru' ? '⋮ → «Добавить на главный экран»' : '⋮ ← הוספה למסך הבית'); return; }
     installPrompt.prompt();
     installPrompt.userChoice.then(function () { installPrompt = null; $('install-button').hidden = true; });
   });
@@ -788,7 +793,7 @@
     navigator.serviceWorker.addEventListener('controllerchange', function () {
       if (hadController) location.reload(); // new version took over: update instantly
     });
-    navigator.serviceWorker.register('sw.js?v=66', { updateViaCache: 'none' }).then(function (reg) {
+    navigator.serviceWorker.register('sw.js?v=73', { updateViaCache: 'none' }).then(function (reg) {
       reg.update();
       setInterval(function () { reg.update(); }, 60000);
       document.addEventListener('visibilitychange', function () {

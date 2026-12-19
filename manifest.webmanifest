@@ -1,5 +1,5 @@
 {
-  "background_color": "#fff8ec",
+  "background_color": "#faf3ea",
   "description": "One shared weekly grocery list for the whole family. Baseline checkboxes, add anything, no duplicates.",
   "display": "standalone",
   "icons": [
@@ -28,9 +28,9 @@
       "purpose": "any"
     }
   ],
-  "name": "Family Groceries",
+  "name": "קניות · Покупки",
   "scope": ".",
-  "short_name": "Groceries",
+  "short_name": "קניות",
   "start_url": ".",
-  "theme_color": "#2e9e5b"
+  "theme_color": "#fbd9c8"
 }

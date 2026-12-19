@@ -9,10 +9,4 @@ window.FIREBASE_CONFIG = {
   messagingSenderId: "YOUR_SENDER_ID",
   appId: "YOUR_APP_ID"
 };
-
-// Family members allowed to use the shared list (first = owner).
-window.ALLOWED_EMAILS = [
-  "owner@example.com",
-  "member1@example.com",
-  "member2@example.com"
-];
+window.ALLOWED_EMAILS = ["owner@example.com", "member1@example.com", "member2@example.com"];
