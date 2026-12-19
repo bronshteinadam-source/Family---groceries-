@@ -609,7 +609,10 @@
       li.appendChild(el('span','expense-date', String(e.date).split('-').reverse().join('/')));
       li.appendChild(el('span','expense-amount','₪' + Number(e.amount).toLocaleString(lang==='ru'?'ru-RU':'he-IL',{maximumFractionDigits:2})));
       var rm = el('button','remove-btn','×'); rm.type='button';
-      rm.addEventListener('click', function(){ store.removeExpense(e.id); });
+      rm.addEventListener('click', function(){
+        var q = lang==='ru' ? 'Удалить ₪' + e.amount + '?' : 'למחוק ₪' + e.amount + '?';
+        if (confirm(q)) store.removeExpense(e.id);
+      });
       li.appendChild(rm);
       return li;
     });
