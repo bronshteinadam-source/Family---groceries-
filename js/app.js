@@ -4,6 +4,7 @@
   var store = window.GroceryStore;
   var state = { baseline: Logic.DEFAULT_BASELINE.map(function(n,i){return {id:'preview'+i,name:n};}), week: [] };
   var editingBaseline = false;
+  var knownBaseline = null; var glowing = {};
 
   var $ = function (id) { return document.getElementById(id); };
   var els = {
@@ -565,7 +566,18 @@
     var nodes=[], lc=-1;
     tiles.forEach(function(item){ var c=catOf(item.name);
       if(c!==lc){ lc=c; nodes.push(el('li','cat-head',catLabel(c))); }
-      nodes.push(renderBaselineItem(item)); });
+      var node = renderBaselineItem(item);
+      if (glowing[item.id]) node.classList.add('new-item');
+      nodes.push(node); });
+    var ids = {}; state.baseline.forEach(function(i){ ids[i.id]=true; });
+    if (knownBaseline) state.baseline.forEach(function(i){
+      if (!knownBaseline[i.id] && !glowing[i.id]) {
+        glowing[i.id] = true;
+        setTimeout(function(){ delete glowing[i.id]; render(state); }, 4000);
+        render(state);
+      }
+    });
+    knownBaseline = ids;
     els.baselineList.replaceChildren.apply(els.baselineList, nodes);
     if (keepNote) {
       var n = els.baselineList.querySelector('.note-input[data-week-id="' + keepNote.id + '"]');
