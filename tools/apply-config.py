@@ -13,7 +13,7 @@ cfg_text = pathlib.Path(sys.argv[1]).read_text()
 emails = [e.strip().lower() for e in sys.argv[2:]]
 assert 1 <= len(emails) <= 6, "give 1-6 family emails, owner first"
 def grab(key):
-    m = re.search(key + r"""\s*[:=]\s*['"]([^'"]+)['"]""", cfg_text)
+    m = re.search(r"""['"]?""" + key + r"""['"]?\s*[:=]\s*['"]([^'"]+)['"]""", cfg_text)
     assert m, f"missing {key} in config"
     return m.group(1)
 cfg = {k: grab(k) for k in

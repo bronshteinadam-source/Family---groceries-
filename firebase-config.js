@@ -12,5 +12,9 @@ window.FIREBASE_CONFIG = {
 
 // Family members allowed to use the shared list (first = owner).
 window.ALLOWED_EMAILS = [
-  "bronshtein.adam@gmail.com"
+  "bronshtein.adam@gmail.com",
+  "bronshtein.alma@gmail.com",
+  "bronshtein.a@gmail.com",
+  "bronshtein.aa@gmail.com",
+  "bronshtein.tamar@gmail.com"
 ];
