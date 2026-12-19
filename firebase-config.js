@@ -16,5 +16,6 @@ window.ALLOWED_EMAILS = [
   "bronshtein.alma@gmail.com",
   "bronshtein.a@gmail.com",
   "bronshtein.aa@gmail.com",
-  "bronshtein.tamar@gmail.com"
+  "bronshtein.tamar@gmail.com",
+  "natalya120@gmail.com"
 ];
