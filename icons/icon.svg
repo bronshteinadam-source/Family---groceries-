@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#1e7d46"/>
+  <rect width="512" height="512" rx="96" fill="#e4572e"/>
   <!-- basket -->
   <path d="M116 216h280l-30 196a28 28 0 0 1-28 24H174a28 28 0 0 1-28-24z" fill="#ffffff"/>
   <rect x="100" y="188" width="312" height="34" rx="17" fill="#ffffff"/>
   <!-- handle -->
   <path d="M176 188l62-92a22 22 0 0 1 36 0l62 92" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round"/>
   <!-- checkmark -->
-  <path d="M188 322l48 48 92-104" fill="none" stroke="#1e7d46" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M188 322l48 48 92-104" fill="none" stroke="#e4572e" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
