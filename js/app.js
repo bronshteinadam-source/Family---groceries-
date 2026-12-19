@@ -487,14 +487,19 @@
     ['לחם','פיתה','חלה','לחמני','קרואסונ','עוגה','עוגי','ביסקוויט','קרקר','אורז','פסטה','ספגטי','נודלס','קמח','סוכר','מלח','שמן זית','שמן קנולה','חומץ','רוטב','קטשופ','מיונז','חרדל','טחינה','חומוס','דבש','ריבה','שוקולד','קפה','תה','קקאו','שיבולת','קוואקר','גרנולה','דגני','קורנפלקס','שימור','קופסת','עדש','חומוס יבש','שעועית','קינואה','בורגול','קוסקוס','פתיתים','אטריות','תבלין','פפריקה','כמון','קינמון','אבקת','שמרים','וניל','אגוז מוסקט','חטיף','במבה','ביסלי','ציפס','פופקורן','וופל','סוכרי','מסטיק','מיץ','קולה','סודה','מים','בירה','יין','וודקה','ויסקי','хлеб','булк','батон','рис','макарон','мук','сахар','соль','масло подсолн','масло оливк','уксус','соус','кетчуп','майонез','горчиц','мёд','мед','варень','шоколад','кофе','чай','овсянк','гречк','чечевиц','фасол','специ','печень','конфет','сок','кола','пиво','вино','вода'],
     ['נייר','מגבת','סבון','שמפו','מרכך','משחת שיניים','מברשת','אקונומיקה','חומר ניקוי','אבקת כביסה','נוזל כביסה','מרכך כביסה','שקיות','אלומיניום','ניילון נצמד','נר','סולל','מצית','גפרור','טיטול','מגבונ','קרם','דאודורנט','גילוח','טמפונ','תחבושת','אוכל לחתול','אוכל לכלב','חול לחתול','бумаг','полотенц','мыло','шампун','зубн','отбеливател','стиральн','пакет','фольг','свеч','батарейк','памперс','салфетк','крем','дезодорант','корм']
   ];
-  var _catOf = catOf;
+  var _catOf = catOf; var _catCache = {};
   catOf = function(name){
+    if (_catCache[name] !== undefined) return _catCache[name];
+    var result = (function(name){
     var n = String(name||'').toLowerCase();
     for (var c = 5; c >= 0; c--) {
       var words = EXTRA_CATS[c];
       for (var i = 0; i < words.length; i++) if (n.indexOf(words[i]) >= 0) return c;
     }
     return _catOf(name);
+    })(name);
+    _catCache[name] = result;
+    return result;
   };
 
   function renderBaselineItem(item) {
@@ -573,7 +578,14 @@
   }
   function catLabel(i){ return i<CATS.length ? (CATS[i].label[lang]||CATS[i].label.he) : (lang==='ru'?'🛒 Другое':'🛒 אחר'); }
   var tileQuery='';
+  var _renderQueued = false, _pendingState = null;
   function render(next) {
+    _pendingState = next;
+    if (_renderQueued) return;
+    _renderQueued = true;
+    requestAnimationFrame(function(){ _renderQueued = false; renderNow(_pendingState); });
+  }
+  function renderNow(next) {
     var ae = document.activeElement;
     var keepNote = ae && ae.classList && ae.classList.contains('note-input')
       ? { id: ae.dataset.weekId, value: ae.value, start: ae.selectionStart } : null;
@@ -604,7 +616,7 @@
         glowing[i.id] = true;
         setTimeout(function(){ delete glowing[i.id]; render(state); }, 6500);
         setTimeout(function(){ var n=els.baselineList.querySelector('.new-item'); if(n) n.scrollIntoView({behavior:'smooth',block:'center'}); }, 80);
-        render(state);
+        setTimeout(function(){ render(state); }, 30);
       }
     });
     knownBaseline = ids;
