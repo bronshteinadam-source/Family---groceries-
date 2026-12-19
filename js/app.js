@@ -573,8 +573,9 @@
       if (glowing[item.id]) node.classList.add('new-item');
       nodes.push(node); });
     var ids = {}; state.baseline.forEach(function(i){ ids[i.id]=true; });
-    if (knownBaseline) state.baseline.forEach(function(i){
-      if (!knownBaseline[i.id] && !glowing[i.id]) {
+    var fresh = knownBaseline ? state.baseline.filter(function(i){ return !knownBaseline[i.id]; }) : [];
+    if (fresh.length && fresh.length <= 3) fresh.forEach(function(i){
+      if (!glowing[i.id]) {
         glowing[i.id] = true;
         setTimeout(function(){ delete glowing[i.id]; render(state); }, 6500);
         setTimeout(function(){ var n=els.baselineList.querySelector('.new-item'); if(n) n.scrollIntoView({behavior:'smooth',block:'center'}); }, 80);
