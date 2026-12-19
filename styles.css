@@ -64,3 +64,4 @@ li.flash{animation:flash 1.4s ease}
 li.chip.new-item{animation:newItem .55s cubic-bezier(.2,1.4,.4,1),glowPulse 1s ease-in-out .55s 6;border-color:#ffd94d}
 @media (min-width:560px){#baseline-list{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:380px){.added-by{display:none}body{font-size:16px}}
+#refresh-button{border:1px solid var(--line);background:#fff;border-radius:50%;width:44px;height:44px;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow)}

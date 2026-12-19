@@ -671,7 +671,18 @@
     installPrompt.userChoice.then(function () { installPrompt = null; $('install-button').hidden = true; });
   });
 
+  $('refresh-button').addEventListener('click', function () { location.reload(); });
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (hadController) location.reload(); // new version took over: update instantly
+    });
+    navigator.serviceWorker.register('sw.js').then(function (reg) {
+      reg.update();
+      setInterval(function () { reg.update(); }, 60000);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) reg.update();
+      });
+    }).catch(function () {});
   }
 })();
