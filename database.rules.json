@@ -16,7 +16,7 @@
     "baseline": {
       ".read": "auth != null && auth.token.email_verified == true && (auth.token.email == 'bronshtein.adam@gmail.com' || root.child('access/members').child(auth.token.email.replace('.', ',')).val() == true)",
       "$id": {
-        ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'bronshtein.adam@gmail.com' || auth.token.email == 'bronshtein.aa@gmail.com' || auth.token.email == 'bronshtein.a@gmail.com')",
+        ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'bronshtein.adam@gmail.com' || root.child('access/members').child(auth.token.email.replace('.', ',')).val() == true)",
         ".validate": "!newData.exists() || (newData.hasChildren(['name']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 60)",
         "$other": { ".validate": true }
       }

@@ -380,7 +380,7 @@
 
   var RESET_ALLOWED = ['bronshtein.adam@gmail.com','bronshtein.aa@gmail.com'];
   function canSeeList(){ return canReset(); }
-  function canEdit(){ var allowed=['bronshtein.adam@gmail.com','bronshtein.aa@gmail.com','bronshtein.a@gmail.com'];
+  function canEdit(){ return store.mode==='demo' || !!store.user; }
     return store.mode==='demo' || (store.user && allowed.indexOf((store.user.email||'').toLowerCase())>=0); }
   function canReset(){ return store.mode==='demo' || (store.user && RESET_ALLOWED.indexOf((store.user.email||'').toLowerCase())>=0); }
   function myName() {
