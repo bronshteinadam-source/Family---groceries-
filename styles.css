@@ -84,3 +84,10 @@ form input[type="text"]{padding:14px 18px;padding-inline-end:60px;font-size:1.05
 #baseline-list li.chip input[type="checkbox"]{width:22px;height:22px;top:8px;inset-inline-start:8px}
 .note-input{font-size:.85rem;padding:7px 6px}
 #baseline-list li.chip .qty button{width:27px;height:27px}
+#expenses-total{font-weight:850;color:var(--green-d);font-size:1.15rem}
+#expense-form{gap:9px}
+#expense-form input{flex:1;min-width:0;font-size:1.05rem;padding:13px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;outline:none;box-shadow:var(--shadow);color:var(--ink)}
+#expense-form input:focus{border-color:var(--green)}
+#expense-form button.primary{position:static;translate:none;flex:none}
+li.expense .expense-date{flex:1;color:var(--muted);font-weight:650}
+li.expense .expense-amount{font-weight:850}

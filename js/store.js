@@ -55,6 +55,8 @@
     this.state.baseline = this.state.baseline.filter(function (x) { return x.id !== id; });
     this._save();
   };
+  DemoStore.prototype.addExpense = function () {};
+  DemoStore.prototype.removeExpense = function () {};
   DemoStore.prototype.resetWeek = function () {
     this.state.week = []; this._save();
   };
@@ -71,7 +73,7 @@
   function LiveStore() {
     this.mode = 'live';
     this.user = null;
-    this.state = { baseline: [], week: [] };
+    this.state = { baseline: [], week: [], expenses: [] };
   }
   LiveStore.prototype.init = function (onState, onAuth) {
     var self = this;
@@ -89,9 +91,9 @@
           if (onAuth) onAuth(self.user);
           if (user) self._listen();
           else {
-            if (self.db) { self.db.ref('baseline').off(); self.db.ref('week').off(); }
+            if (self.db) { self.db.ref('baseline').off(); self.db.ref('week').off(); self.db.ref('expenses').off(); }
             self._listening = false;
-            self.state = { baseline: seedBaseline(), week: [] }; onState(self.state);
+            self.state = { baseline: seedBaseline(), week: [], expenses: [] }; onState(self.state);
           }
         });
       });
@@ -100,7 +102,7 @@
     if (this._listening) return;
     this._listening = true;
     var self = this;
-    ['baseline', 'week'].forEach(function (node) {
+    ['baseline', 'week', 'expenses'].forEach(function (node) {
       self.db.ref(node).on('value', function (snap) {
         var val = snap.val() || {};
         self.state[node] = Object.keys(val).map(function (id) {
@@ -133,6 +135,13 @@
   LiveStore.prototype.removeBaselineItem = function (id) {
     if (!this.user) return;
     return this.db.ref('baseline/' + id).remove();
+  };
+  LiveStore.prototype.addExpense = function (item) {
+    var copy = Object.assign({}, item); delete copy.id;
+    return this.db.ref('expenses/' + item.id).set(copy);
+  };
+  LiveStore.prototype.removeExpense = function (id) {
+    return this.db.ref('expenses/' + id).remove();
   };
   LiveStore.prototype.resetWeek = function () {
     return this.db.ref('week').remove();

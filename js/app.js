@@ -381,6 +381,8 @@
   var RESET_ALLOWED = ['bronshtein.adam@gmail.com','bronshtein.aa@gmail.com'];
   function canSeeList(){ return canReset(); }
   function canEdit(){ return store.mode==='demo' || !!store.user; }
+  function canExpenses(){ var allowed=['bronshtein.adam@gmail.com','bronshtein.a@gmail.com'];
+    return store.user && allowed.indexOf((store.user.email||'').toLowerCase())>=0; }
   function canReset(){ return store.mode==='demo' || (store.user && RESET_ALLOWED.indexOf((store.user.email||'').toLowerCase())>=0); }
   function myName() {
     return (store.user && store.user.displayName) || t('you');
@@ -583,12 +585,47 @@
     });
     knownBaseline = ids;
     els.baselineList.replaceChildren.apply(els.baselineList, nodes);
+    renderExpenses();
     if (keepNote) {
       var n = els.baselineList.querySelector('.note-input[data-week-id="' + keepNote.id + '"]');
       if (n) { n.value = keepNote.value; n.focus();
         try { n.setSelectionRange(keepNote.start, keepNote.start); } catch (e) {} }
     }
   }
+
+  function renderExpenses() {
+    var sec = $('expenses-section');
+    sec.hidden = !canExpenses();
+    if (sec.hidden) return;
+    $('expenses-heading').textContent = lang==='ru' ? '💰 Расходы' : '💰 הוצאות';
+    var list = (state.expenses || []).slice().sort(function(a,b){
+      return String(b.date).localeCompare(String(a.date)) || (b.ts||0)-(a.ts||0); });
+    var month = new Date().toISOString().slice(0,7);
+    var total = list.filter(function(e){ return String(e.date).slice(0,7)===month; })
+      .reduce(function(sum,e){ return sum + (Number(e.amount)||0); }, 0);
+    $('expenses-total').textContent = '₪' + total.toLocaleString(lang==='ru'?'ru-RU':'he-IL',{maximumFractionDigits:2});
+    var nodes = list.map(function(e){
+      var li = el('li','expense');
+      li.appendChild(el('span','expense-date', String(e.date).split('-').reverse().join('/')));
+      li.appendChild(el('span','expense-amount','₪' + Number(e.amount).toLocaleString(lang==='ru'?'ru-RU':'he-IL',{maximumFractionDigits:2})));
+      var rm = el('button','remove-btn','×'); rm.type='button';
+      rm.addEventListener('click', function(){ store.removeExpense(e.id); });
+      li.appendChild(rm);
+      return li;
+    });
+    $('expenses-list').replaceChildren.apply($('expenses-list'), nodes);
+  }
+  $('expense-date').value = new Date().toISOString().slice(0,10);
+  $('expense-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var amount = parseFloat($('expense-amount').value);
+    var date = $('expense-date').value || new Date().toISOString().slice(0,10);
+    if (!(amount > 0)) return;
+    var res = store.addExpense({ id: store.uid(), amount: amount, date: date, by: myName(), ts: Date.now() });
+    $('expense-amount').value = '';
+    toast('✓ ₪' + amount);
+    if (res && res.catch) res.catch(function(){ toast('❌'); });
+  });
 
   // ── Events ────────────────────────────────────────────────────────────────
   function watchPlus(input, btn){
