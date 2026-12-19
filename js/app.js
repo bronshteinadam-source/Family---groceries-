@@ -441,6 +441,7 @@
     name.dir = 'auto';
     li.appendChild(name);
 
+    if (item.note) li.appendChild(el('span', 'item-note', item.note));
     if (item.addedBy && item.addedBy !== myName()) {
       li.appendChild(el('span', 'added-by', item.addedBy.split(' ')[0]));
     }
@@ -502,6 +503,16 @@
       });
       qty.appendChild(minus); qty.appendChild(val); qty.appendChild(plus);
       li.appendChild(qty);
+      var note = document.createElement('input');
+      note.type = 'text'; note.className = 'note-input'; note.dir = 'auto'; note.maxLength = 60;
+      note.placeholder = lang==='ru' ? 'граммы / заметка…' : 'גרם / הערה…';
+      note.value = inWeek.note || '';
+      note.addEventListener('click', function(e){ e.stopPropagation(); });
+      note.addEventListener('change', function(){
+        store.updateWeekItem(inWeek.id, { note: note.value.trim() });
+        if (note.value.trim()) toast('✓');
+      });
+      li.appendChild(note);
     }
 
     if (editingBaseline) {

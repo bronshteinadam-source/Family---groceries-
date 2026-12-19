@@ -27,7 +27,7 @@
       ".read": "auth != null && auth.token.email_verified == true && (auth.token.email == 'bronshtein.adam@gmail.com' || root.child('access/members').child(auth.token.email.replace('.', ',')).val() == true)",
       "$id": {
         ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'bronshtein.adam@gmail.com' || root.child('access/members').child(auth.token.email.replace('.', ',')).val() == true)",
-        ".validate": "!newData.exists() || (newData.hasChildren(['name']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 60 && (!newData.hasChild('qty') || (newData.child('qty').isNumber() && newData.child('qty').val() >= 1 && newData.child('qty').val() <= 99)) && (!newData.hasChild('done') || newData.child('done').isBoolean()) && (!newData.hasChild('addedBy') || (newData.child('addedBy').isString() && newData.child('addedBy').val().length <= 60)))",
+        ".validate": "!newData.exists() || (newData.hasChildren(['name']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 60 && (!newData.hasChild('qty') || (newData.child('qty').isNumber() && newData.child('qty').val() >= 1 && newData.child('qty').val() <= 99)) && (!newData.hasChild('done') || newData.child('done').isBoolean()) && (!newData.hasChild('note') || (newData.child('note').isString() && newData.child('note').val().length <= 60)) && (!newData.hasChild('addedBy') || (newData.child('addedBy').isString() && newData.child('addedBy').val().length <= 60)))",
         "$other": { ".validate": true }
       }
     }
