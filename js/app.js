@@ -378,7 +378,7 @@
     });
   });
 
-  var RESET_ALLOWED = ['bronshtein.adam@gmail.com','bronshtein.aa@gmail.com'];
+  var RESET_ALLOWED = ['bronshtein.adam@gmail.com','bronshtein.aa@gmail.com','bronshtein.a@gmail.com'];
   function canSeeList(){ return canReset(); }
   function canEdit(){ return store.mode==='demo' || !!store.user; }
   function canExpenses(){ var allowed=['bronshtein.adam@gmail.com','bronshtein.a@gmail.com','bronshtein.aa@gmail.com'];
