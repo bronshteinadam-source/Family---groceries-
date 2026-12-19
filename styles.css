@@ -60,3 +60,10 @@ button.primary{font-size:1.5rem;padding:.6rem 1.2rem}
 form input[type="text"]{flex:1 1 auto;min-width:0}
 form button.primary{flex:none;font-size:1.6rem;padding:.6rem 1.3rem;min-height:56px}
 #baseline-add-form{margin:.8rem 0}
+/* compact buying-list rows so names fit on one line */
+#week-list li,#done-list li{gap:.45rem;padding:.45rem .6rem}
+#week-list .item-name,#done-list .item-name{font-size:1.08rem;white-space:normal;overflow-wrap:normal;word-break:keep-all}
+#week-list input[type="checkbox"],#done-list input[type="checkbox"]{width:28px;height:28px}
+.qty button{min-width:36px;min-height:36px;padding:.15rem .3rem}
+.qty .qty-value{min-width:1.9em}
+.remove-btn{min-width:36px;min-height:36px}
