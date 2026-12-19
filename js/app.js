@@ -545,11 +545,7 @@
     $('week-section').hidden = !canSeeList();
     els.weekEmpty.hidden = state.week.length > 0;
     els.doneHeading.hidden = done.length === 0;
-    var tiles = state.baseline.filter(function(item){
-      if(!tileQuery) return true;
-      var q=tileQuery.toLowerCase();
-      return item.name.toLowerCase().indexOf(q)>=0 || displayName(item.name).toLowerCase().indexOf(q)>=0;
-    }).slice().sort(function(a,b){ return catOf(a.name)-catOf(b.name); });
+    var tiles = state.baseline.slice().sort(function(a,b){ return catOf(a.name)-catOf(b.name); });
     var nodes=[], lc=-1;
     tiles.forEach(function(item){ var c=catOf(item.name);
       if(c!==lc){ lc=c; nodes.push(el('li','cat-head',catLabel(c))); }
@@ -563,7 +559,6 @@
     input.addEventListener('input', upd); upd();
     return upd;
   }
-  $('tile-search').addEventListener('input', function(){ tileQuery=this.value.trim(); render(state); });
   var updAddPlus = watchPlus(els.addInput, $('add-button'));
   var updBasePlus = watchPlus(els.baselineAddInput, $('baseline-add-button'));
   els.addForm.addEventListener('submit', function (e) {
