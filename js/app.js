@@ -537,10 +537,13 @@
     {id:'pantry', label:{he:'🥫 מזווה',ru:'🥫 Бакалея'}, words:['honey','tahini','rice','pasta','flour','sugar','salt','oil','coffee','tea','דבש','טחינה','אורז','פסטה','קמח','סוכר','מלח','שמן','קפה','תה','שוקולד','חומוס','мёд','мед','тахини','рис','макарон','мука','сахар','соль','кофе','чай','шоколад','хумус','לחם','פיתה','חלה','בגט','хлеб','пита','багет']},
     {id:'home', label:{he:'🧻 בית וניקיון',ru:'🧻 Дом и уборка'}, words:['toilet paper','paper towel','laundry','נייר','כביסה','סבון','שמפו','אקונומיקה','туалетная','бумажные','стирк','мыло','шампунь','отбеливатель']}
   ];
+  var CAT_CHECK_ORDER = [5,2,3,1,0,4]; // home first: "toilet" contains "oil"
   function catOf(name){
     var low=String(name).toLowerCase();
-    for(var i=0;i<CATS.length;i++) for(var j=0;j<CATS[i].words.length;j++)
-      if(low.indexOf(CATS[i].words[j])>=0) return i;
+    for(var k=0;k<CAT_CHECK_ORDER.length;k++){ var i=CAT_CHECK_ORDER[k];
+      for(var j=0;j<CATS[i].words.length;j++)
+        if(low.indexOf(CATS[i].words[j])>=0) return i;
+    }
     return CATS.length;
   }
   function catLabel(i){ return i<CATS.length ? (CATS[i].label[lang]||CATS[i].label.he) : (lang==='ru'?'🛒 Другое':'🛒 אחר'); }
