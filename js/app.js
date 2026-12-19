@@ -586,9 +586,10 @@
     var dup = Logic.findDuplicate(state.baseline, clean);
     if (dup) { toast(t('alreadyBaseline') + displayName(dup.name)); return; }
     if (store.mode !== 'demo' && !store.user) { toast(t('signIn') + ' 👆'); window.scrollTo({top:0,behavior:'smooth'}); return; }
-    store.addBaselineItem({ id: store.uid(), name: clean });
+    var res = store.addBaselineItem({ id: store.uid(), name: clean });
     els.baselineAddInput.value = ''; updBasePlus();
     toast('✓ ' + clean);
+    if (res && res.catch) res.catch(function(){ toast('❌ ' + clean); els.baselineAddInput.value = clean; updBasePlus(); });
   });
   els.editBaseline.hidden = true;
   els.editBaseline.addEventListener('click', function () {

@@ -82,3 +82,5 @@ li.cat-head{grid-column:1/-1;background:transparent;border:0;box-shadow:none;min
 .tile-emoji{font-size:2.6rem;line-height:1.1}
 #baseline-list li.chip .item-name{font-size:1.12rem;line-height:1.25}
 #baseline-list li.chip input[type="checkbox"]{width:26px;height:26px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+[hidden]{display:none!important}
+#baseline-add-form{margin-top:16px}

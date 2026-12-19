@@ -129,7 +129,7 @@
   };
   LiveStore.prototype.addBaselineItem = function (item) {
     if (!this.user) return;
-    this.db.ref('baseline/' + item.id).set({ name: item.name, ts: Date.now() });
+    return this.db.ref('baseline/' + item.id).set({ name: item.name, ts: Date.now() });
   };
   LiveStore.prototype.removeBaselineItem = function (id) {
     if (!this.user) return;
