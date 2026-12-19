@@ -437,7 +437,8 @@
     });
     li.appendChild(check);
 
-    var name = el('span', 'item-name', iconFor(item.name) + ' ' + displayName(item.name));
+    li.appendChild(el('span', 'tile-emoji', iconFor(item.name)));
+    var name = el('span', 'item-name', displayName(item.name));
     name.dir = 'auto';
     li.appendChild(name);
 
@@ -485,7 +486,8 @@
     });
     li.appendChild(check);
 
-    var name = el('span', 'item-name', iconFor(item.name) + ' ' + displayName(item.name));
+    li.appendChild(el('span', 'tile-emoji', iconFor(item.name)));
+    var name = el('span', 'item-name', displayName(item.name));
     name.dir = 'auto';
     li.appendChild(name);
 
