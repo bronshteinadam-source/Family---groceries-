@@ -62,3 +62,5 @@ form button.primary.show{opacity:1;transform:scale(1);pointer-events:auto;width:
 #add-section{margin-top:18px}
 #baseline-list li.chip{background:linear-gradient(180deg,#fff,#fffdf6)}
 .item-list li{transition:transform .12s ease,box-shadow .12s ease}
+#baseline-list li.chip{padding:38px 12px 16px;min-height:112px;justify-content:flex-start}
+#baseline-list li.chip input[type="checkbox"]{width:24px;height:24px;top:12px;inset-inline-start:12px}
