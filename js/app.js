@@ -91,9 +91,9 @@
     'lettuce':{ru:'Салат',he:'חסה'},
     'laundry liquid':{ru:'Гель для стирки',he:'נוזל כביסה'}
   };
-  var lang = localStorage.getItem('fg-lang') ||
-    ((navigator.language || 'en').slice(0,2) === 'ru' ? 'ru' :
-     (navigator.language || 'en').slice(0,2) === 'he' ? 'he' : 'en');
+  var lang = localStorage.getItem('fg-lang');
+  if (lang !== 'ru' && lang !== 'he')
+    lang = (navigator.language || '').slice(0,2) === 'ru' ? 'ru' : 'he';
   function t(k) { return (STR[lang] && STR[lang][k]) || STR.en[k] || k; }
 
   var ICONS = { pumpkin:'🎃','sweet potato':'🍠',cucumbers:'🥒',mint:'🌿','toilet paper':'🧻',
