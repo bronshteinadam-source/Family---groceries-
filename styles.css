@@ -87,4 +87,4 @@ li.cat-head{grid-column:1/-1;background:transparent;border:0;box-shadow:none;min
 .week-emoji{font-size:1.35rem;line-height:1}
 @keyframes newItem{0%{transform:scale(.6) translateY(24px);opacity:0}55%{transform:scale(1.07)}100%{transform:scale(1);opacity:1}}
 @keyframes glowPulse{0%,100%{box-shadow:0 0 0 3px #ffd94d,0 0 22px 6px rgba(255,201,40,.75)}50%{box-shadow:0 0 0 3px #ffd94d,0 0 8px 2px rgba(255,201,40,.35)}}
-li.chip.new-item{animation:newItem .55s cubic-bezier(.2,1.4,.4,1),glowPulse 1s ease-in-out .55s 3;border-color:#ffd94d}
+li.chip.new-item{animation:newItem .55s cubic-bezier(.2,1.4,.4,1),glowPulse 1s ease-in-out .55s 6;border-color:#ffd94d}

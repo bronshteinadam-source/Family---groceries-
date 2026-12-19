@@ -573,7 +573,8 @@
     if (knownBaseline) state.baseline.forEach(function(i){
       if (!knownBaseline[i.id] && !glowing[i.id]) {
         glowing[i.id] = true;
-        setTimeout(function(){ delete glowing[i.id]; render(state); }, 4000);
+        setTimeout(function(){ delete glowing[i.id]; render(state); }, 6500);
+        setTimeout(function(){ var n=els.baselineList.querySelector('.new-item'); if(n) n.scrollIntoView({behavior:'smooth',block:'center'}); }, 80);
         render(state);
       }
     });
