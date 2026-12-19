@@ -20,11 +20,11 @@
 
   // ── Languages: English / Russian / Hebrew ────────────────────────────────
   var STR = {
-    en: { title:'Family Groceries', signIn:'Sign in with Google', signOut:'Sign out',
-      signInPrompt:'Sign in to see the shared list.', signedInAs:'Signed in as ',
-      thisWeek:'Shopping list', newWeek:'New week', addPlaceholder:'Add something else… (e.g. birthday candles)',
-      add:'Add', weekEmpty:'Nothing yet — tick things from the baseline below, or add your own.',
-      done:'Done', baseline:'Tap to add', edit:'Edit',
+    en: { title:'🛒 Groceries', signIn:'Sign in', signOut:'Sign out',
+      signInPrompt:'', signedInAs:'',
+      thisWeek:'🛒 List', newWeek:'New week', addPlaceholder:'Add…',
+      add:'+', weekEmpty:'Empty — tap below 👇',
+      done:'Done', baseline:'👇 Tap to add', edit:'Edit',
       baselineHint:"Tap a checkbox to put it on this week's list. Tap again to take it off.",
       baselinePlaceholder:'New baseline item…', addToBaseline:'Add to baseline',
       footer:'Free & open source', demo:'Demo', live:'Live',
@@ -34,11 +34,11 @@
       weekEmptyToast:'This week is already empty.',
       confirmReset:"Start a new week? This clears this week's list for everyone. The baseline stays.",
       newWeekStarted:'New week started.', signInFailed:'Sign-in failed — try again.', you:'You' },
-    ru: { title:'Семейные продукты', signIn:'Войти через Google', signOut:'Выйти',
-      signInPrompt:'Войдите, чтобы видеть общий список.', signedInAs:'Вы вошли как ',
-      thisWeek:'Список покупок', newWeek:'Новая неделя', addPlaceholder:'Добавить что-то ещё… (например, свечи)',
-      add:'Добавить', weekEmpty:'Пока пусто — отметьте продукты из списка ниже или добавьте свои.',
-      done:'Куплено', baseline:'Нажмите, чтобы добавить', edit:'Изменить',
+    ru: { title:'🛒 Продукты', signIn:'Войти', signOut:'Выйти',
+      signInPrompt:'', signedInAs:'',
+      thisWeek:'🛒 Список', newWeek:'Новая неделя', addPlaceholder:'Добавить…',
+      add:'+', weekEmpty:'Пусто — нажмите ниже 👇',
+      done:'Куплено', baseline:'👇 Нажмите', edit:'Изменить',
       baselineHint:'Нажмите на квадратик, чтобы добавить продукт в список на эту неделю. Нажмите ещё раз, чтобы убрать.',
       baselinePlaceholder:'Новый обычный продукт…', addToBaseline:'Добавить в обычные',
       footer:'Бесплатно и открыто', demo:'Демо', live:'Онлайн',
@@ -48,11 +48,11 @@
       weekEmptyToast:'Список на эту неделю уже пуст.',
       confirmReset:'Начать новую неделю? Список на эту неделю очистится у всех. Обычные продукты останутся.',
       newWeekStarted:'Новая неделя началась.', signInFailed:'Не удалось войти — попробуйте ещё раз.', you:'Вы' },
-    he: { title:'קניות משפחתיות', signIn:'התחברות עם Google', signOut:'התנתקות',
-      signInPrompt:'התחברו כדי לראות את הרשימה המשותפת.', signedInAs:'מחובר בתור ',
-      thisWeek:'רשימת קניות', newWeek:'שבוע חדש', addPlaceholder:'להוסיף משהו אחר… (למשל נרות יום הולדת)',
-      add:'הוספה', weekEmpty:'עוד אין כלום — סמנו מהרשימה הקבועה למטה או הוסיפו משלכם.',
-      done:'נקנה', baseline:'לחצו להוספה', edit:'עריכה',
+    he: { title:'🛒 קניות', signIn:'התחברות', signOut:'התנתקות',
+      signInPrompt:'', signedInAs:'',
+      thisWeek:'🛒 רשימה', newWeek:'שבוע חדש', addPlaceholder:'להוסיף…',
+      add:'+', weekEmpty:'ריק — לחצו למטה 👇',
+      done:'נקנה', baseline:'👇 לחצו להוספה', edit:'עריכה',
       baselineHint:'לחצו על התיבה כדי להוסיף לרשימת השבוע. לחצו שוב כדי להסיר.',
       baselinePlaceholder:'פריט קבוע חדש…', addToBaseline:'הוספה לרשימה הקבועה',
       footer:'חינם וקוד פתוח', demo:'דמו', live:'חי',
@@ -95,6 +95,13 @@
     ((navigator.language || 'en').slice(0,2) === 'ru' ? 'ru' :
      (navigator.language || 'en').slice(0,2) === 'he' ? 'he' : 'en');
   function t(k) { return (STR[lang] && STR[lang][k]) || STR.en[k] || k; }
+
+  var ICONS = { pumpkin:'🎃','sweet potato':'🍠',cucumbers:'🥒',mint:'🌿','toilet paper':'🧻',
+    'paper towels':'🧻',fruits:'🍎',ravioli:'🥟','red peppers':'🫑',mushrooms:'🍄',
+    'small raw honey':'🍯',meat:'🥩','asado (hamburgers)':'🍔','frozen mango':'🥭',milk:'🥛',
+    eggs:'🥚',oranges:'🍊',cabbage:'🥬','white potatoes':'🥔',guava:'🍈',pomegranate:'🍎',
+    tahini:'🥣',tomatoes:'🍅',lettuce:'🥬','laundry liquid':'🧴' };
+  function iconFor(name){ return ICONS[Logic.itemKey(name)] || '🛒'; }
   function displayName(name) {
     var key = Logic.itemKey(name);
     return (ITEM_NAMES[key] && ITEM_NAMES[key][lang]) || name;
@@ -105,7 +112,8 @@
     document.title = t('title');
     $('app-title').textContent = t('title');
     $('week-heading').textContent = t('thisWeek');
-    els.resetWeek.textContent = t('newWeek');
+    els.resetWeek.textContent = '🔄 ' + t('newWeek');
+    els.resetWeek.hidden = !canReset();
     els.addInput.placeholder = t('addPlaceholder');
     $('add-button').textContent = t('add');
     els.weekEmpty.textContent = t('weekEmpty');
@@ -119,7 +127,7 @@
     els.badge.textContent = store.mode === 'demo' ? t('demo') : t('live');
     els.footerMode.textContent = store.mode === 'demo' ? t('demoFooter') : t('liveFooter');
     if (store.mode !== 'demo') {
-      els.authStatus.textContent = store.user ? t('signedInAs') + store.user.displayName : t('signInPrompt');
+      els.authStatus.textContent = store.user ? store.user.displayName.split(' ')[0] : t('signInPrompt');
       els.authButton.textContent = store.user ? t('signOut') : t('signIn');
     }
     document.querySelectorAll('[data-lang]').forEach(function (b) {
@@ -135,6 +143,8 @@
     });
   });
 
+  var RESET_ALLOWED = ['bronshtein.adam@gmail.com','bronshtein.aa@gmail.com'];
+  function canReset(){ return store.mode==='demo' || (store.user && RESET_ALLOWED.indexOf((store.user.email||'').toLowerCase())>=0); }
   function myName() {
     return (store.user && store.user.displayName) || t('you');
   }
@@ -189,7 +199,7 @@
     });
     li.appendChild(check);
 
-    var name = el('span', 'item-name', displayName(item.name));
+    var name = el('span', 'item-name', iconFor(item.name) + ' ' + displayName(item.name));
     name.dir = 'auto';
     li.appendChild(name);
 
@@ -236,7 +246,7 @@
     });
     li.appendChild(check);
 
-    var name = el('span', 'item-name', displayName(item.name));
+    var name = el('span', 'item-name', iconFor(item.name) + ' ' + displayName(item.name));
     name.dir = 'auto';
     li.appendChild(name);
 
@@ -284,6 +294,7 @@
     render(state);
   });
   els.resetWeek.addEventListener('click', function () {
+    if (!canReset()) return;
     if (!state.week.length) { toast(t('weekEmptyToast')); return; }
     if (confirm(t('confirmReset'))) {
       store.resetWeek();
@@ -308,9 +319,10 @@
     });
     store.init(render, function (user) {
       els.authStatus.textContent = user
-        ? t('signedInAs') + user.displayName
+        ? user.displayName.split(' ')[0]
         : t('signInPrompt');
       els.authButton.textContent = user ? t('signOut') : t('signIn');
+      els.resetWeek.hidden = !canReset();
     });
   }
 

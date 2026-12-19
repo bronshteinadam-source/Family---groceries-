@@ -46,3 +46,6 @@ button.danger{color:var(--danger)}
 #baseline-list li.chip{margin:0;cursor:pointer;justify-content:flex-start;min-height:64px}
 #baseline-list li.chip.selected{background:#e2f4e7;border-color:var(--green)}
 #baseline-list li.chip.selected .item-name{font-weight:800;color:var(--green-dark)}
+.app-header h1{font-size:1.7rem}
+#baseline-list li.chip .item-name{font-size:1.12rem}
+button.primary{font-size:1.5rem;padding:.6rem 1.2rem}
