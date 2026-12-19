@@ -18,7 +18,7 @@
       "$id": {
         ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'bronshtein.adam@gmail.com' || auth.token.email == 'bronshtein.aa@gmail.com' || auth.token.email == 'bronshtein.a@gmail.com')",
         ".validate": "!newData.exists() || (newData.hasChildren(['name']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 60)",
-        "$other": { ".validate": "newData.isNumber()" }
+        "$other": { ".validate": true }
       }
     },
 
