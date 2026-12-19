@@ -2,7 +2,7 @@
   'use strict';
   var Logic = window.GroceryLogic;
   var store = window.GroceryStore;
-  var state = { baseline: [], week: [] };
+  var state = { baseline: Logic.DEFAULT_BASELINE.map(function(n,i){return {id:'preview'+i,name:n};}), week: [] };
   var editingBaseline = false;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -164,6 +164,7 @@
 
   // Add to this week unless a duplicate (any language/casing) already exists.
   function addToWeek(name) {
+    if (store.mode !== 'demo' && !store.user) { toast(t('signIn') + ' 👆'); window.scrollTo({top:0,behavior:'smooth'}); return false; }
     var clean = String(name || '').trim().replace(/\s+/g, ' ');
     if (!clean) return false;
     var dup = Logic.findDuplicate(state.week, clean);
