@@ -1,18 +1,36 @@
 {
-  "background_color": "#f6f8f6",
+  "background_color": "#fff8ec",
   "description": "One shared weekly grocery list for the whole family. Baseline checkboxes, add anything, no duplicates.",
   "display": "standalone",
   "icons": [
     {
-      "purpose": "any",
-      "sizes": "any",
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "icons/icon.svg",
-      "type": "image/svg+xml"
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ],
   "name": "Family Groceries",
   "scope": ".",
   "short_name": "Groceries",
   "start_url": ".",
-  "theme_color": "#1e7d46"
+  "theme_color": "#2e9e5b"
 }

@@ -1,11 +1,11 @@
 // Offline app shell. The list itself comes from Firebase (live) or
 // localStorage (demo); this only caches the static files so the app
 // opens instantly and works in a supermarket with bad reception.
-var CACHE = 'family-groceries-v1';
+var CACHE = 'family-groceries-v2';
 var SHELL = [
   '.', 'index.html', 'styles.css',
   'firebase-config.js', 'js/logic.js', 'js/store.js', 'js/app.js',
-  'manifest.webmanifest', 'icons/icon.svg'
+  'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'
 ];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); })
