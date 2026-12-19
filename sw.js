@@ -1,7 +1,7 @@
 // Offline app shell. The list itself comes from Firebase (live) or
 // localStorage (demo); this only caches the static files so the app
 // opens instantly and works in a supermarket with bad reception.
-var CACHE = 'family-groceries-v47';
+var CACHE = 'family-groceries-v48';
 var SHELL = [
   '.', 'index.html', 'styles.css',
   'firebase-config.js', 'js/logic.js', 'js/store.js', 'js/app.js',
@@ -23,7 +23,7 @@ self.addEventListener('fetch', function (e) {
   if (url.origin !== self.location.origin) return; // Firebase etc: network only
   // Network-first so updates land immediately; cache is the offline fallback.
   e.respondWith(
-    fetch(e.request).then(function (res) {
+    fetch(e.request, { cache: 'no-store' }).then(function (res) {
       var copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
       return res;
