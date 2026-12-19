@@ -88,3 +88,10 @@ li.cat-head{grid-column:1/-1;background:transparent;border:0;box-shadow:none;min
 @keyframes newItem{0%{transform:scale(.6) translateY(24px);opacity:0}55%{transform:scale(1.07)}100%{transform:scale(1);opacity:1}}
 @keyframes glowPulse{0%,100%{box-shadow:0 0 0 3px #ffd94d,0 0 22px 6px rgba(255,201,40,.75)}50%{box-shadow:0 0 0 3px #ffd94d,0 0 8px 2px rgba(255,201,40,.35)}}
 li.chip.new-item{animation:newItem .55s cubic-bezier(.2,1.4,.4,1),glowPulse 1s ease-in-out .55s 6;border-color:#ffd94d}
+#week-list li,#done-list li{gap:8px;padding:10px 12px;min-height:56px}
+#week-list .item-name,#done-list .item-name{flex:1 1 0;min-width:72px;overflow-wrap:normal;word-break:normal;hyphens:none;font-size:1.08rem}
+#week-list .qty button,#done-list .qty button{width:30px;height:30px}
+#week-list .qty .qty-value,#done-list .qty .qty-value{min-width:1.9em}
+#week-list .remove-btn,#done-list .remove-btn{width:32px;height:32px}
+#week-list input[type="checkbox"],#done-list input[type="checkbox"]{width:28px;height:28px}
+.item-note{flex:none;max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
