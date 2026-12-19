@@ -49,3 +49,11 @@ button.danger{color:var(--danger)}
 .app-header h1{font-size:1.7rem}
 #baseline-list li.chip .item-name{font-size:1.12rem}
 button.primary{font-size:1.5rem;padding:.6rem 1.2rem}
+/* fix: Hebrew names were squeezed into a vertical column */
+.item-list li{flex-wrap:nowrap}
+.item-name{flex:1 1 auto;min-width:0;overflow-wrap:break-word;word-break:normal;line-height:1.25}
+.added-by{flex:none}
+.qty{flex:none}
+.remove-btn{flex:none}
+.item-list input[type="checkbox"]{flex:none}
+@media (max-width:480px){.added-by{display:none}.qty button{min-width:38px;min-height:38px}}
