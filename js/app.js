@@ -361,7 +361,7 @@
     els.badge.textContent = store.mode === 'demo' ? t('demo') : t('live');
     els.footerMode.textContent = store.mode === 'demo' ? t('demoFooter') : t('liveFooter');
     if (store.mode !== 'demo') {
-      els.authStatus.textContent = store.user ? store.(user.displayName || '').split(' ')[0] : t('signInPrompt');
+      els.authStatus.textContent = store.user ? (store.user.displayName || '').split(' ')[0] : t('signInPrompt');
       els.authButton.textContent = store.user ? t('signOut') : t('signIn');
     }
     document.querySelectorAll('[data-lang]').forEach(function (b) {
