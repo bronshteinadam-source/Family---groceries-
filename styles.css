@@ -71,3 +71,7 @@ form input[type="text"]{padding-inline-end:64px}
 form button.primary{position:absolute;inset-inline-end:6px;top:50%;translate:0 -50%;width:44px;height:44px;font-size:1.35rem;margin:0;box-shadow:none}
 form button.primary.show{width:44px;margin:0}
 #baseline-list li.chip .qty{margin-top:8px}
+#tile-search{width:100%;font-size:1.05rem;padding:12px 18px;border:2px solid var(--line);border-radius:999px;background:#fff;outline:none;margin-bottom:14px}
+#tile-search:focus{border-color:var(--green)}
+li.cat-head{grid-column:1/-1;background:transparent;border:0;box-shadow:none;min-height:0;padding:10px 4px 0;font-weight:800;font-size:1.05rem;color:var(--green-d)}
+#week-list li.cat-head{padding:12px 4px 0}

@@ -514,17 +514,47 @@
     return li;
   }
 
+
+  var CATS = [
+    {id:'veg', label:{he:'🥦 ירקות ופירות',ru:'🥦 Овощи и фрукты'}, words:['pumpkin','sweet potato','cucumber','mint','red pepper','mushroom','orange','cabbage','potato','guava','pomegranate','tomato','lettuce','fruit','דלעת','בטטה','מלפפון','נענע','פלפל','פטריות','תפוז','כרוב','תפוח אדמה','גויאבה','רימון','עגבני','חסה','פירות','тыкв','батат','огурец','огурц','мят','перец','гриб','апельсин','капуст','картоф','гуав','гранат','помидор','салат','фрукт','овощ','ירק','גזר','בצל','שום','חציל','קישוא','סלק','ברוקולי','כרובית','אפונה','תירס','אבוקדו','לימון','בננה','תפוח','ענבים','אבטיח','תות','אננס','אפרסק','אגס','שזיף','דובדבן','מלון','קיווי','морков','лук','чеснок','баклажан','кабачок','свёкл','брокколи','горох','кукуруз','авокадо','лимон','банан','яблок','виноград','арбуз','клубник','ананас','персик','груш','слив','вишн','дын','киви']},
+    {id:'dairy', label:{he:'🥛 חלב וביצים',ru:'🥛 Молочное и яйца'}, words:['milk','egg','cheese','yogurt','butter','חלב','ביצ','גבינה','יוגורט','חמאה','שמנת','קוטג','молоко','яйц','сыр','йогурт','сливк','творог','сметан','שוקו']},
+    {id:'meat', label:{he:'🥩 בשר ודגים',ru:'🥩 Мясо и рыба'}, words:['meat','asado','chicken','fish','בשר','אסאדו','עוף','דג','הודו','כבש','שניצל','קבב','נקניק','טונה','סלמון','мясо','асадо','куриц','рыб','индейк','баранин','шницель','кебаб','колбас','тунец','лосось']},
+    {id:'frozen', label:{he:'🧊 קפואים',ru:'🧊 Заморозка'}, words:['frozen','ravioli','מנגו קפוא','רביולי','גלידה','заморожен','равиоли','морожен','пельмен','כיסונים']},
+    {id:'pantry', label:{he:'🥫 מזווה',ru:'🥫 Бакалея'}, words:['honey','tahini','rice','pasta','flour','sugar','salt','oil','coffee','tea','דבש','טחינה','אורז','פסטה','קמח','סוכר','מלח','שמן','קפה','תה','שוקולד','חומוס','мёд','мед','тахини','рис','макарон','мука','сахар','соль','кофе','чай','шоколад','хумус','לחם','פיתה','חלה','בגט','хлеб','пита','багет']},
+    {id:'home', label:{he:'🧻 בית וניקיון',ru:'🧻 Дом и уборка'}, words:['toilet paper','paper towel','laundry','נייר','כביסה','סבון','שמפו','אקונומיקה','туалетная','бумажные','стирк','мыло','шампунь','отбеливатель']}
+  ];
+  function catOf(name){
+    var low=String(name).toLowerCase();
+    for(var i=0;i<CATS.length;i++) for(var j=0;j<CATS[i].words.length;j++)
+      if(low.indexOf(CATS[i].words[j])>=0) return i;
+    return CATS.length;
+  }
+  function catLabel(i){ return i<CATS.length ? (CATS[i].label[lang]||CATS[i].label.he) : (lang==='ru'?'🛒 Другое':'🛒 אחר'); }
+  var tileQuery='';
   function render(next) {
     state = next;
     var open = state.week.filter(function (i) { return !i.done; });
     var done = state.week.filter(function (i) { return i.done; });
-    els.weekList.replaceChildren.apply(els.weekList, open.map(renderWeekItem));
+    open.sort(function(a,b){ return catOf(a.name)-catOf(b.name); });
+    var weekNodes=[], lastCat=-1;
+    open.forEach(function(item){ var c=catOf(item.name);
+      if(c!==lastCat){ lastCat=c; weekNodes.push(el('li','cat-head',catLabel(c))); }
+      weekNodes.push(renderWeekItem(item)); });
+    els.weekList.replaceChildren.apply(els.weekList, weekNodes);
     els.doneList.replaceChildren.apply(els.doneList, done.map(renderWeekItem));
     $('week-section').hidden = !canSeeList();
     els.weekEmpty.hidden = state.week.length > 0;
     els.doneHeading.hidden = done.length === 0;
-    els.baselineList.replaceChildren.apply(
-      els.baselineList, state.baseline.map(renderBaselineItem));
+    var tiles = state.baseline.filter(function(item){
+      if(!tileQuery) return true;
+      var q=tileQuery.toLowerCase();
+      return item.name.toLowerCase().indexOf(q)>=0 || displayName(item.name).toLowerCase().indexOf(q)>=0;
+    }).slice().sort(function(a,b){ return catOf(a.name)-catOf(b.name); });
+    var nodes=[], lc=-1;
+    tiles.forEach(function(item){ var c=catOf(item.name);
+      if(c!==lc){ lc=c; nodes.push(el('li','cat-head',catLabel(c))); }
+      nodes.push(renderBaselineItem(item)); });
+    els.baselineList.replaceChildren.apply(els.baselineList, nodes);
   }
 
   // ── Events ────────────────────────────────────────────────────────────────
@@ -533,6 +563,7 @@
     input.addEventListener('input', upd); upd();
     return upd;
   }
+  $('tile-search').addEventListener('input', function(){ tileQuery=this.value.trim(); render(state); });
   var updAddPlus = watchPlus(els.addInput, $('add-button'));
   var updBasePlus = watchPlus(els.baselineAddInput, $('baseline-add-button'));
   els.addForm.addEventListener('submit', function (e) {
