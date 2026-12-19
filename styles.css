@@ -65,3 +65,8 @@ form button.primary.show{opacity:1;transform:scale(1);pointer-events:auto;width:
 #baseline-list li.chip{padding:38px 12px 16px;min-height:112px;justify-content:flex-start}
 #baseline-list li.chip input[type="checkbox"]{width:24px;height:24px;top:12px;inset-inline-start:12px}
 #edit-baseline{width:44px;height:44px;padding:0;border-radius:50%;font-size:1.1rem}
+/* chat-style send button inside the field */
+form{position:relative}
+form input[type="text"]{padding-inline-end:64px}
+form button.primary{position:absolute;inset-inline-end:6px;top:50%;translate:0 -50%;width:44px;height:44px;font-size:1.35rem;margin:0;box-shadow:none}
+form button.primary.show{width:44px;margin:0}
