@@ -88,7 +88,7 @@
             : null;
           if (onAuth) onAuth(self.user);
           if (user) self._listen();
-          else { self.state = { baseline: [], week: [] }; onState(self.state); }
+          else { self.state = { baseline: seedBaseline(), week: [] }; onState(self.state); }
         });
       });
   };
@@ -128,9 +128,11 @@
     this.db.ref('week/' + id).remove();
   };
   LiveStore.prototype.addBaselineItem = function (item) {
+    if (!this.user) return;
     this.db.ref('baseline/' + item.id).set({ name: item.name, ts: Date.now() });
   };
   LiveStore.prototype.removeBaselineItem = function (id) {
+    if (!this.user) return;
     this.db.ref('baseline/' + id).remove();
   };
   LiveStore.prototype.resetWeek = function () {

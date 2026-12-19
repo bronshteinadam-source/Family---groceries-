@@ -288,8 +288,10 @@
     if (!clean) return;
     var dup = Logic.findDuplicate(state.baseline, clean);
     if (dup) { toast(t('alreadyBaseline') + displayName(dup.name)); return; }
+    if (store.mode !== 'demo' && !store.user) { toast(t('signIn') + ' 👆'); window.scrollTo({top:0,behavior:'smooth'}); return; }
     store.addBaselineItem({ id: store.uid(), name: clean });
     els.baselineAddInput.value = '';
+    toast('✓ ' + clean);
   });
   els.editBaseline.addEventListener('click', function () {
     editingBaseline = !editingBaseline;

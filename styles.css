@@ -57,3 +57,6 @@ button.primary{font-size:1.5rem;padding:.6rem 1.2rem}
 .remove-btn{flex:none}
 .item-list input[type="checkbox"]{flex:none}
 @media (max-width:480px){.added-by{display:none}.qty button{min-width:38px;min-height:38px}}
+form input[type="text"]{flex:1 1 auto;min-width:0}
+form button.primary{flex:none;font-size:1.6rem;padding:.6rem 1.3rem;min-height:56px}
+#baseline-add-form{margin:.8rem 0}

@@ -23,6 +23,7 @@
     },
 
     "week": {
+      ".write": "auth != null && !newData.exists() && (auth.token.email == 'bronshtein.adam@gmail.com' || auth.token.email == 'bronshtein.aa@gmail.com')",
       ".read": "auth != null && (auth.token.email == 'bronshtein.adam@gmail.com' || root.child('access/members').child(auth.token.email.replace('.', ',')).val() == true)",
       "$id": {
         ".write": "auth != null && (auth.token.email == 'bronshtein.adam@gmail.com' || root.child('access/members').child(auth.token.email.replace('.', ',')).val() == true)",
