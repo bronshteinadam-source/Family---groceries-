@@ -381,7 +381,7 @@
   var RESET_ALLOWED = ['bronshtein.adam@gmail.com','bronshtein.aa@gmail.com'];
   function canSeeList(){ return canReset(); }
   function canEdit(){ return store.mode==='demo' || !!store.user; }
-  function canExpenses(){ var allowed=['bronshtein.adam@gmail.com','bronshtein.a@gmail.com'];
+  function canExpenses(){ var allowed=['bronshtein.adam@gmail.com','bronshtein.a@gmail.com','bronshtein.aa@gmail.com'];
     return store.user && allowed.indexOf((store.user.email||'').toLowerCase())>=0; }
   function canReset(){ return store.mode==='demo' || (store.user && RESET_ALLOWED.indexOf((store.user.email||'').toLowerCase())>=0); }
   function myName() {
