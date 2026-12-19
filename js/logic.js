@@ -61,7 +61,8 @@
     'соль': 'salt', 'мука': 'flour', 'вода': 'water', 'мясо': 'meat', 'рыба': 'fish',
     'морковь': 'carrots', 'перец': 'peppers', 'лимон': 'lemons', 'апельсин': 'oranges',
     'чеснок': 'garlic', 'мёд': 'honey', 'мед': 'honey', 'шоколад': 'chocolate',
-    'шампунь': 'shampoo', 'зубная паста': 'toothpaste'
+    'шампунь': 'shampoo', 'зубная паста': 'toothpaste',
+    'pumpkin': 'pumpkin', 'דלעת': 'pumpkin', 'тыква': 'pumpkin', 'sweet potato': 'sweet potato', 'בטטה': 'sweet potato', 'батат': 'sweet potato', 'mint': 'mint', 'נענע': 'mint', 'мята': 'mint', 'fruits': 'fruits', 'fruit': 'fruits', 'פירות': 'fruits', 'фрукты': 'fruits', 'ravioli': 'ravioli', 'רביולי': 'ravioli', 'равиоли': 'ravioli', 'red peppers': 'red peppers', 'פלפלים אדומים': 'red peppers', 'красный перец': 'red peppers', 'mushrooms': 'mushrooms', 'mushroom': 'mushrooms', 'פטריות': 'mushrooms', 'грибы': 'mushrooms', 'small raw honey': 'small raw honey', 'דבש לא מחומם קטן': 'small raw honey', 'asado': 'asado (hamburgers)', 'אסאדו': 'asado (hamburgers)', 'frozen mango': 'frozen mango', 'מנגו קפוא': 'frozen mango', 'cabbage': 'cabbage', 'כרוב': 'cabbage', 'капуста': 'cabbage', 'white potatoes': 'white potatoes', 'white potato': 'white potatoes', 'תפוח אדמה לבן': 'white potatoes', 'guava': 'guava', 'גויאבה': 'guava', 'гуава': 'guava', 'pomegranate': 'pomegranate', 'רימון': 'pomegranate', 'гранат': 'pomegranate', 'lettuce': 'lettuce', 'חסה': 'lettuce', 'салат': 'lettuce', 'laundry liquid': 'laundry liquid', 'נוזל כביסה': 'laundry liquid', 'נייר סופג': 'paper towels', 'бумажные полотенца': 'paper towels'
   };
 
   function normalizeName(name) {
@@ -101,9 +102,7 @@
   }
 
   var DEFAULT_BASELINE = [
-    'Milk', 'Eggs', 'Bread', 'Cheese', 'Yogurt', 'Chicken', 'Rice', 'Pasta',
-    'Tomatoes', 'Cucumbers', 'Onions', 'Potatoes', 'Apples', 'Bananas',
-    'Coffee', 'Toilet paper', 'Dish soap', 'Laundry detergent'
+    "Pumpkin", "Sweet potato", "Cucumbers", "Mint", "Toilet paper", "Paper towels", "Fruits", "Ravioli", "Red peppers", "Mushrooms", "Small raw honey", "Meat", "Asado (hamburgers)", "Frozen mango", "Milk", "Eggs", "Oranges", "Cabbage", "White potatoes", "Guava", "Pomegranate", "Tahini", "Tomatoes", "Lettuce", "Laundry liquid"
   ];
 
   return {

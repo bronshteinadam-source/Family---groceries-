@@ -22,9 +22,9 @@
   var STR = {
     en: { title:'Family Groceries', signIn:'Sign in with Google', signOut:'Sign out',
       signInPrompt:'Sign in to see the shared list.', signedInAs:'Signed in as ',
-      thisWeek:'This week', newWeek:'New week', addPlaceholder:'Add something else… (e.g. birthday candles)',
+      thisWeek:'Shopping list', newWeek:'New week', addPlaceholder:'Add something else… (e.g. birthday candles)',
       add:'Add', weekEmpty:'Nothing yet — tick things from the baseline below, or add your own.',
-      done:'Done', baseline:'Baseline — every week', edit:'Edit',
+      done:'Done', baseline:'Tap to add', edit:'Edit',
       baselineHint:"Tap a checkbox to put it on this week's list. Tap again to take it off.",
       baselinePlaceholder:'New baseline item…', addToBaseline:'Add to baseline',
       footer:'Free & open source', demo:'Demo', live:'Live',
@@ -36,9 +36,9 @@
       newWeekStarted:'New week started.', signInFailed:'Sign-in failed — try again.', you:'You' },
     ru: { title:'Семейные продукты', signIn:'Войти через Google', signOut:'Выйти',
       signInPrompt:'Войдите, чтобы видеть общий список.', signedInAs:'Вы вошли как ',
-      thisWeek:'На этой неделе', newWeek:'Новая неделя', addPlaceholder:'Добавить что-то ещё… (например, свечи)',
+      thisWeek:'Список покупок', newWeek:'Новая неделя', addPlaceholder:'Добавить что-то ещё… (например, свечи)',
       add:'Добавить', weekEmpty:'Пока пусто — отметьте продукты из списка ниже или добавьте свои.',
-      done:'Куплено', baseline:'Обычные продукты — каждую неделю', edit:'Изменить',
+      done:'Куплено', baseline:'Нажмите, чтобы добавить', edit:'Изменить',
       baselineHint:'Нажмите на квадратик, чтобы добавить продукт в список на эту неделю. Нажмите ещё раз, чтобы убрать.',
       baselinePlaceholder:'Новый обычный продукт…', addToBaseline:'Добавить в обычные',
       footer:'Бесплатно и открыто', demo:'Демо', live:'Онлайн',
@@ -50,9 +50,9 @@
       newWeekStarted:'Новая неделя началась.', signInFailed:'Не удалось войти — попробуйте ещё раз.', you:'Вы' },
     he: { title:'קניות משפחתיות', signIn:'התחברות עם Google', signOut:'התנתקות',
       signInPrompt:'התחברו כדי לראות את הרשימה המשותפת.', signedInAs:'מחובר בתור ',
-      thisWeek:'השבוע', newWeek:'שבוע חדש', addPlaceholder:'להוסיף משהו אחר… (למשל נרות יום הולדת)',
+      thisWeek:'רשימת קניות', newWeek:'שבוע חדש', addPlaceholder:'להוסיף משהו אחר… (למשל נרות יום הולדת)',
       add:'הוספה', weekEmpty:'עוד אין כלום — סמנו מהרשימה הקבועה למטה או הוסיפו משלכם.',
-      done:'נקנה', baseline:'רשימה קבועה — כל שבוע', edit:'עריכה',
+      done:'נקנה', baseline:'לחצו להוספה', edit:'עריכה',
       baselineHint:'לחצו על התיבה כדי להוסיף לרשימת השבוע. לחצו שוב כדי להסיר.',
       baselinePlaceholder:'פריט קבוע חדש…', addToBaseline:'הוספה לרשימה הקבועה',
       footer:'חינם וקוד פתוח', demo:'דמו', live:'חי',
@@ -65,13 +65,31 @@
   };
   // Display names for the seeded baseline, per language (stored name stays English).
   var ITEM_NAMES = {
-    milk:{ru:'Молоко',he:'חלב'}, eggs:{ru:'Яйца',he:'ביצים'}, bread:{ru:'Хлеб',he:'לחם'},
-    cheese:{ru:'Сыр',he:'גבינה'}, yogurt:{ru:'Йогурт',he:'יוגורט'}, chicken:{ru:'Курица',he:'עוף'},
-    rice:{ru:'Рис',he:'אורז'}, pasta:{ru:'Макароны',he:'פסטה'}, tomatoes:{ru:'Помидоры',he:'עגבניות'},
-    cucumbers:{ru:'Огурцы',he:'מלפפונים'}, onions:{ru:'Лук',he:'בצל'}, potatoes:{ru:'Картошка',he:'תפוחי אדמה'},
-    apples:{ru:'Яблоки',he:'תפוחים'}, bananas:{ru:'Бананы',he:'בננות'}, coffee:{ru:'Кофе',he:'קפה'},
-    'toilet paper':{ru:'Туалетная бумага',he:'נייר טואלט'}, 'dish soap':{ru:'Средство для посуды',he:'סבון כלים'},
-    'laundry detergent':{ru:'Стиральный порошок',he:'אבקת כביסה'}
+    'pumpkin':{ru:'Тыква',he:'דלעת'},
+    'sweet potato':{ru:'Батат',he:'בטטה'},
+    'cucumbers':{ru:'Огурцы',he:'מלפפונים'},
+    'mint':{ru:'Мята',he:'נענע'},
+    'toilet paper':{ru:'Туалетная бумага',he:'נייר טואלט'},
+    'paper towels':{ru:'Бумажные полотенца',he:'נייר סופג'},
+    'fruits':{ru:'Фрукты',he:'פירות'},
+    'ravioli':{ru:'Равиоли',he:'רביולי'},
+    'red peppers':{ru:'Красный перец',he:'פלפלים אדומים'},
+    'mushrooms':{ru:'Грибы',he:'פטריות'},
+    'small raw honey':{ru:'Мёд маленький',he:'דבש לא מחומם קטן'},
+    'meat':{ru:'Мясо',he:'בשר'},
+    'asado (hamburgers)':{ru:'Асадо (гамбургеры)',he:'אסאדו (המבורגרים)'},
+    'frozen mango':{ru:'Замороженное манго',he:'מנגו קפוא'},
+    'milk':{ru:'Молоко',he:'חלב'},
+    'eggs':{ru:'Яйца',he:'ביצים'},
+    'oranges':{ru:'Апельсины',he:'תפוזים'},
+    'cabbage':{ru:'Капуста',he:'כרוב'},
+    'white potatoes':{ru:'Белый картофель',he:'תפוח אדמה לבן'},
+    'guava':{ru:'Гуава',he:'גויאבה'},
+    'pomegranate':{ru:'Гранат',he:'רימון'},
+    'tahini':{ru:'Тахини',he:'טחינה'},
+    'tomatoes':{ru:'Помидоры',he:'עגבניות'},
+    'lettuce':{ru:'Салат',he:'חסה'},
+    'laundry liquid':{ru:'Гель для стирки',he:'נוזל כביסה'}
   };
   var lang = localStorage.getItem('fg-lang') ||
     ((navigator.language || 'en').slice(0,2) === 'ru' ? 'ru' :
@@ -204,8 +222,10 @@
   }
 
   function renderBaselineItem(item) {
-    var li = el('li');
+    var li = el('li', 'chip');
     var inWeek = Logic.findDuplicate(state.week, item.name);
+    if (inWeek) li.classList.add('selected');
+    li.addEventListener('click', function (e) { if (e.target.tagName !== 'BUTTON' && e.target.type !== 'checkbox') check.click(); });
     var check = document.createElement('input');
     check.type = 'checkbox';
     check.checked = !!inWeek;
