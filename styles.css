@@ -77,3 +77,10 @@ li.chip.new-item{animation:newItem .55s cubic-bezier(.2,1.4,.4,1),glowPulse 1s e
 form input[type="text"]{padding:14px 18px;padding-inline-end:60px;font-size:1.05rem}
 .item-list li{min-height:54px;padding:10px 12px}
 #baseline-add-form{margin:0 0 14px}
+#baseline-list{grid-template-columns:repeat(3,1fr);gap:9px}
+#baseline-list li.chip{min-height:88px;padding:13px 6px 11px}
+.tile-emoji{font-size:1.7rem}
+#baseline-list li.chip .item-name{font-size:.96rem}
+#baseline-list li.chip input[type="checkbox"]{width:22px;height:22px;top:8px;inset-inline-start:8px}
+.note-input{font-size:.85rem;padding:7px 6px}
+#baseline-list li.chip .qty button{width:27px;height:27px}
