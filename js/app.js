@@ -710,10 +710,15 @@
     glowing[newId] = true;
     setTimeout(function(){ delete glowing[newId]; render(state); }, 8000);
     setTimeout(function(){ var n=els.baselineList.querySelector('.new-item'); if(n) n.scrollIntoView({behavior:'smooth',block:'center'}); }, 450);
+    state.baseline.push({ id: newId, name: clean });
+    render(state);
     var res = store.addBaselineItem({ id: newId, name: clean });
     els.baselineAddInput.value = ''; updBasePlus();
     toast('✓ ' + clean);
-    if (res && res.catch) res.catch(function(){ toast('❌ ' + clean); els.baselineAddInput.value = clean; updBasePlus(); });
+    if (res && res.catch) res.catch(function(){
+      state.baseline = state.baseline.filter(function(i){ return i.id !== newId; });
+      render(state); toast('❌ ' + clean); els.baselineAddInput.value = clean; updBasePlus();
+    });
   });
   els.editBaseline.addEventListener('click', function () {
     if (!canEdit()) {
