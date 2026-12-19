@@ -1,21 +1,18 @@
-// Firebase configuration — live sync. Values are public identifiers;
-// access is controlled by Google sign-in + database.rules.json.
+// Paste your own Firebase web config here (see README).
+// Leave the YOUR_ placeholders to run in local demo mode.
 window.FIREBASE_CONFIG = {
-  "apiKey": "AIzaSyBNyGv6aLf4scWxTHdx6WI52Gb59M7jfJU",
-  "authDomain": "family-groceries-a2e30.firebaseapp.com",
-  "databaseURL": "https://family-groceries-a2e30-default-rtdb.europe-west1.firebasedatabase.app",
-  "projectId": "family-groceries-a2e30",
-  "storageBucket": "family-groceries-a2e30.firebasestorage.app",
-  "messagingSenderId": "156785447094",
-  "appId": "1:156785447094:web:d5c8bcee1e55f626bfd617"
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  databaseURL: "https://YOUR_PROJECT-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "YOUR_PROJECT",
+  storageBucket: "YOUR_PROJECT.firebasestorage.app",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
 };
 
 // Family members allowed to use the shared list (first = owner).
 window.ALLOWED_EMAILS = [
-  "bronshtein.adam@gmail.com",
-  "bronshtein.alma@gmail.com",
-  "bronshtein.a@gmail.com",
-  "bronshtein.aa@gmail.com",
-  "bronshtein.tamar@gmail.com",
-  "natalya120@gmail.com"
+  "owner@example.com",
+  "member1@example.com",
+  "member2@example.com"
 ];

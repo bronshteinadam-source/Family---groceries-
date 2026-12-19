@@ -4,7 +4,7 @@
   var store = window.GroceryStore;
   var state = { baseline: Logic.DEFAULT_BASELINE.map(function(n,i){return {id:'preview'+i,name:n};}), week: [] };
   var editingBaseline = false;
-  var knownBaseline = null; var glowing = {};
+  var knownBaseline = null; var glowing = {}; var pendingFly = null;
 
   var $ = function (id) { return document.getElementById(id); };
   var els = {
@@ -378,10 +378,10 @@
     });
   });
 
-  var RESET_ALLOWED = ['bronshtein.adam@gmail.com','bronshtein.aa@gmail.com','bronshtein.a@gmail.com'];
+  var RESET_ALLOWED = ['owner@example.com','member2@example.com','member1@example.com'];
   function canSeeList(){ return canReset(); }
   function canEdit(){ return store.mode==='demo' || !!store.user; }
-  function canExpenses(){ var allowed=['bronshtein.adam@gmail.com','bronshtein.a@gmail.com','bronshtein.aa@gmail.com'];
+  function canExpenses(){ var allowed=['owner@example.com','member1@example.com','member2@example.com'];
     return store.user && allowed.indexOf((store.user.email||'').toLowerCase())>=0; }
   function canReset(){ return store.mode==='demo' || (store.user && RESET_ALLOWED.indexOf((store.user.email||'').toLowerCase())>=0); }
   function myName() {
@@ -607,16 +607,16 @@
     var nodes=[], lc=-1;
     tiles.forEach(function(item){ var c=catOf(item.name);
       if(c!==lc){ lc=c; nodes.push(el('li','cat-head',catLabel(c))); }
-      var node = renderBaselineItem(item);
+      var node = renderBaselineItem(item); node.dataset.cat = c;
       if (glowing[item.id]) node.classList.add('new-item');
       nodes.push(node); });
     var ids = {}; state.baseline.forEach(function(i){ ids[i.id]=true; });
-    var fresh = knownBaseline ? state.baseline.filter(function(i){ return !knownBaseline[i.id]; }) : [];
+    var fresh = knownBaseline ? state.baseline.filter(function(i){ return !knownBaseline[i.id] && i.ts && (Date.now()-i.ts) < 20000; }) : [];
     if (fresh.length && fresh.length <= 3) fresh.forEach(function(i){
       if (!glowing[i.id]) {
         glowing[i.id] = true;
         setTimeout(function(){ delete glowing[i.id]; render(state); }, 6500);
-        setTimeout(function(){ var n=els.baselineList.querySelector('.new-item'); if(n) n.scrollIntoView({behavior:'smooth',block:'center'}); }, 80);
+        setTimeout(function(){ var n=els.baselineList.querySelector('.new-item'); if(n) n.scrollIntoView && n.scrollIntoView({behavior:'smooth',block:'center'}); }, 80);
         setTimeout(function(){ render(state); }, 30);
       }
     });
@@ -628,15 +628,15 @@
         var r = flyNode.getBoundingClientRect();
         var dx = pendingFly.x - (r.left + r.width/2);
         var dy = pendingFly.y - (r.top + r.height/2);
-        flyNode.style.transition = 'none';
-        flyNode.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(.6)';
-        flyNode.style.opacity = '.4';
-        flyNode.style.zIndex = '50';
-        requestAnimationFrame(function(){ requestAnimationFrame(function(){
-          flyNode.style.transition = 'transform .75s cubic-bezier(.25,1.2,.35,1), opacity .75s';
-          flyNode.style.transform = '';
-          flyNode.style.opacity = '';
-        }); });
+        flyNode.scrollIntoView && flyNode.scrollIntoView({behavior:'smooth',block:'center'});
+        if (flyNode.animate) {
+          flyNode.animate([
+            { transform: 'translateY(-170px) scale(.65)', opacity: 0 },
+            { transform: 'translateY(0) scale(1.1)', opacity: 1, offset: .5 },
+            { transform: 'translateY(-34px) scale(1)', offset: .72 },
+            { transform: 'translateY(0) scale(1)', opacity: 1 }
+          ], { duration: 2400, delay: 350, fill: 'backwards', easing: 'cubic-bezier(.25,1,.35,1)' });
+        }
         pendingFly = null;
       }
     }
@@ -710,10 +710,9 @@
     pendingFly = { id: newId, x: fromRect.left + fromRect.width/2, y: fromRect.top + fromRect.height/2 };
     glowing[newId] = true;
     setTimeout(function(){ delete glowing[newId]; render(state); }, 8000);
-    setTimeout(function(){ var n=els.baselineList.querySelector('.new-item'); if(n) n.scrollIntoView({behavior:'smooth',block:'center'}); }, 450);
-    state.baseline.push({ id: newId, name: clean });
+    state.baseline.push({ id: newId, name: clean, ts: Date.now() });
     render(state);
-    var res = store.addBaselineItem({ id: newId, name: clean });
+    var res = store.addBaselineItem({ id: newId, name: clean, ts: Date.now() });
     els.baselineAddInput.value = ''; updBasePlus();
     toast('✓ ' + clean);
     if (res && res.catch) res.catch(function(){
@@ -745,11 +744,11 @@
   if (store.mode === 'demo') {
     els.badge.textContent = t('demo');
     els.badge.classList.add('demo');
-    els.footerMode.textContent = t('demoFooter');
+    
     store.init(render);
   } else {
     els.badge.textContent = t('live');
-    els.footerMode.textContent = t('liveFooter');
+    
     els.authBar.hidden = false;
     els.authStatus.textContent = t('signInPrompt');
     els.authButton.addEventListener('click', function () {
@@ -760,7 +759,8 @@
       els.authStatus.textContent = user
         ? (user.displayName || '').split(' ')[0]
         : t('signInPrompt');
-      els.authButton.textContent = user ? t('signOut') : t('signIn');
+      els.authButton.textContent = t('signIn');
+      els.authButton.hidden = !!user;
       els.resetWeek.hidden = !canReset();
       $('week-section').hidden = !canSeeList();
       if (!canEdit()) { editingBaseline=false; els.baselineAddForm.hidden=true; els.editBaseline.textContent=t('edit'); }
@@ -788,7 +788,7 @@
     navigator.serviceWorker.addEventListener('controllerchange', function () {
       if (hadController) location.reload(); // new version took over: update instantly
     });
-    navigator.serviceWorker.register('sw.js?v=50', { updateViaCache: 'none' }).then(function (reg) {
+    navigator.serviceWorker.register('sw.js?v=66', { updateViaCache: 'none' }).then(function (reg) {
       reg.update();
       setInterval(function () { reg.update(); }, 60000);
       document.addEventListener('visibilitychange', function () {

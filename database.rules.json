@@ -2,39 +2,39 @@
   "rules": {
     // Access: the owner email below, plus anyone the owner adds under
     // /access/members (key = email with "." replaced by ",", value = true).
-    // Replace bronshtein.adam@gmail.com with the owner's Google email before publishing.
+    // Replace owner@example.com with the owner's Google email before publishing.
     ".read": false,
     ".write": false,
 
     "access": {
       "members": {
-        ".read": "auth != null && auth.token.email_verified == true && (auth.token.email == 'bronshtein.adam@gmail.com' || root.child('access/members').child(auth.token.email.replace('.', ',')).val() == true)",
-        ".write": "auth != null && auth.token.email_verified == true && auth.token.email == 'bronshtein.adam@gmail.com'"
+        ".read": "auth != null && auth.token.email_verified == true && (auth.token.email == 'owner@example.com' || root.child('access/members').child(auth.token.email.replace('.', ',')).val() == true)",
+        ".write": "auth != null && auth.token.email_verified == true && auth.token.email == 'owner@example.com'"
       }
     },
 
     "baseline": {
-      ".read": "auth != null && auth.token.email_verified == true && (auth.token.email == 'bronshtein.adam@gmail.com' || root.child('access/members').child(auth.token.email.replace('.', ',')).val() == true)",
+      ".read": "auth != null && auth.token.email_verified == true && (auth.token.email == 'owner@example.com' || root.child('access/members').child(auth.token.email.replace('.', ',')).val() == true)",
       "$id": {
-        ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'bronshtein.adam@gmail.com' || root.child('access/members').child(auth.token.email.replace('.', ',')).val() == true)",
+        ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'owner@example.com' || root.child('access/members').child(auth.token.email.replace('.', ',')).val() == true)",
         ".validate": "!newData.exists() || (newData.hasChildren(['name']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 60)",
         "$other": { ".validate": true }
       }
     },
 
     "week": {
-      ".write": "auth != null && auth.token.email_verified == true && !newData.exists() && (auth.token.email == 'bronshtein.adam@gmail.com' || auth.token.email == 'bronshtein.aa@gmail.com' || auth.token.email == 'bronshtein.a@gmail.com')",
-      ".read": "auth != null && auth.token.email_verified == true && (auth.token.email == 'bronshtein.adam@gmail.com' || root.child('access/members').child(auth.token.email.replace('.', ',')).val() == true)",
+      ".write": "auth != null && auth.token.email_verified == true && !newData.exists() && (auth.token.email == 'owner@example.com' || auth.token.email == 'member2@example.com' || auth.token.email == 'member1@example.com')",
+      ".read": "auth != null && auth.token.email_verified == true && (auth.token.email == 'owner@example.com' || root.child('access/members').child(auth.token.email.replace('.', ',')).val() == true)",
       "$id": {
-        ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'bronshtein.adam@gmail.com' || root.child('access/members').child(auth.token.email.replace('.', ',')).val() == true)",
+        ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'owner@example.com' || root.child('access/members').child(auth.token.email.replace('.', ',')).val() == true)",
         ".validate": "!newData.exists() || (newData.hasChildren(['name']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 60 && (!newData.hasChild('qty') || (newData.child('qty').isNumber() && newData.child('qty').val() >= 1 && newData.child('qty').val() <= 99)) && (!newData.hasChild('done') || newData.child('done').isBoolean()) && (!newData.hasChild('note') || (newData.child('note').isString() && newData.child('note').val().length <= 60)) && (!newData.hasChild('addedBy') || (newData.child('addedBy').isString() && newData.child('addedBy').val().length <= 60)))",
         "$other": { ".validate": true }
       }
     },
     "expenses": {
-      ".read": "auth != null && auth.token.email_verified == true && (auth.token.email == 'bronshtein.adam@gmail.com' || auth.token.email == 'bronshtein.a@gmail.com' || auth.token.email == 'bronshtein.aa@gmail.com')",
+      ".read": "auth != null && auth.token.email_verified == true && (auth.token.email == 'owner@example.com' || auth.token.email == 'member1@example.com' || auth.token.email == 'member2@example.com')",
       "$id": {
-        ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'bronshtein.adam@gmail.com' || auth.token.email == 'bronshtein.a@gmail.com' || auth.token.email == 'bronshtein.aa@gmail.com')",
+        ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'owner@example.com' || auth.token.email == 'member1@example.com' || auth.token.email == 'member2@example.com')",
         ".validate": "!newData.exists() || (newData.hasChildren(['amount','date']) && newData.child('amount').isNumber() && newData.child('amount').val() > 0 && newData.child('amount').val() <= 100000 && newData.child('date').isString() && newData.child('date').val().length == 10)",
         "$other": { ".validate": true }
       }

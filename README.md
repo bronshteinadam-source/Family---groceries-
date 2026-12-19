@@ -100,5 +100,5 @@ Demo (localStorage) vs Live (Firebase) storage behind one API.
 
 ## License
 
-[MIT](LICENSE) © 2026 Adam Bronshtein. Fork it, plug in your own free
+[MIT](LICENSE) © 2026 Your Name. Fork it, plug in your own free
 Firebase project, and run it for your family.
