@@ -361,7 +361,7 @@
     els.badge.textContent = store.mode === 'demo' ? t('demo') : t('live');
     els.footerMode.textContent = store.mode === 'demo' ? t('demoFooter') : t('liveFooter');
     if (store.mode !== 'demo') {
-      els.authStatus.textContent = store.user ? store.user.displayName.split(' ')[0] : t('signInPrompt');
+      els.authStatus.textContent = store.user ? store.(user.displayName || '').split(' ')[0] : t('signInPrompt');
       els.authButton.textContent = store.user ? t('signOut') : t('signIn');
     }
     document.querySelectorAll('[data-lang]').forEach(function (b) {
@@ -437,7 +437,7 @@
     });
     li.appendChild(check);
 
-    li.appendChild(el('span', 'tile-emoji', iconFor(item.name)));
+    li.appendChild(el('span', 'week-emoji', iconFor(item.name)));
     var name = el('span', 'item-name', displayName(item.name));
     name.dir = 'auto';
     li.appendChild(name);
@@ -475,7 +475,7 @@
     var li = el('li', 'chip');
     var inWeek = Logic.findDuplicate(state.week, item.name);
     if (inWeek) li.classList.add('selected');
-    li.addEventListener('click', function (e) { if (e.target.tagName !== 'BUTTON' && e.target.type !== 'checkbox') check.click(); });
+    li.addEventListener('click', function (e) { if (!editingBaseline && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT') check.click(); });
     var check = document.createElement('input');
     check.type = 'checkbox';
     check.checked = !!inWeek;
@@ -508,7 +508,7 @@
       var note = document.createElement('input');
       note.type = 'text'; note.className = 'note-input'; note.dir = 'auto'; note.maxLength = 60;
       note.placeholder = lang==='ru' ? 'граммы / заметка…' : 'גרם / הערה…';
-      note.value = inWeek.note || '';
+      note.value = inWeek.note || ''; note.dataset.weekId = inWeek.id;
       note.addEventListener('click', function(e){ e.stopPropagation(); });
       note.addEventListener('change', function(){
         store.updateWeekItem(inWeek.id, { note: note.value.trim() });
@@ -545,6 +545,9 @@
   function catLabel(i){ return i<CATS.length ? (CATS[i].label[lang]||CATS[i].label.he) : (lang==='ru'?'🛒 Другое':'🛒 אחר'); }
   var tileQuery='';
   function render(next) {
+    var ae = document.activeElement;
+    var keepNote = ae && ae.classList && ae.classList.contains('note-input')
+      ? { id: ae.dataset.weekId, value: ae.value, start: ae.selectionStart } : null;
     state = next;
     var open = state.week.filter(function (i) { return !i.done; });
     var done = state.week.filter(function (i) { return i.done; });
@@ -564,6 +567,11 @@
       if(c!==lc){ lc=c; nodes.push(el('li','cat-head',catLabel(c))); }
       nodes.push(renderBaselineItem(item)); });
     els.baselineList.replaceChildren.apply(els.baselineList, nodes);
+    if (keepNote) {
+      var n = els.baselineList.querySelector('.note-input[data-week-id="' + keepNote.id + '"]');
+      if (n) { n.value = keepNote.value; n.focus();
+        try { n.setSelectionRange(keepNote.start, keepNote.start); } catch (e) {} }
+    }
   }
 
   // ── Events ────────────────────────────────────────────────────────────────
@@ -625,7 +633,7 @@
     });
     store.init(render, function (user) {
       els.authStatus.textContent = user
-        ? user.displayName.split(' ')[0]
+        ? (user.displayName || '').split(' ')[0]
         : t('signInPrompt');
       els.authButton.textContent = user ? t('signOut') : t('signIn');
       els.resetWeek.hidden = !canReset();

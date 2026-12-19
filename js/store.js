@@ -88,11 +88,17 @@
             : null;
           if (onAuth) onAuth(self.user);
           if (user) self._listen();
-          else { self.state = { baseline: seedBaseline(), week: [] }; onState(self.state); }
+          else {
+            if (self.db) { self.db.ref('baseline').off(); self.db.ref('week').off(); }
+            self._listening = false;
+            self.state = { baseline: seedBaseline(), week: [] }; onState(self.state);
+          }
         });
       });
   };
   LiveStore.prototype._listen = function () {
+    if (this._listening) return;
+    this._listening = true;
     var self = this;
     ['baseline', 'week'].forEach(function (node) {
       self.db.ref(node).on('value', function (snap) {
@@ -100,13 +106,6 @@
         self.state[node] = Object.keys(val).map(function (id) {
           return Object.assign({ id: id }, val[id]);
         }).sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
-        // First run: seed the shared baseline once.
-        if (node === 'baseline' && self.state.baseline.length === 0 && !self._seeded) {
-          self._seeded = true;
-          seedBaseline().forEach(function (item) {
-            self.db.ref('baseline/' + item.id).set({ name: item.name, ts: Date.now() });
-          });
-        }
         self.onState(self.state);
       });
     });
@@ -119,13 +118,13 @@
   LiveStore.prototype.signOut = function () { return firebase.auth().signOut(); };
   LiveStore.prototype.addWeekItem = function (item) {
     var copy = Object.assign({}, item); delete copy.id;
-    this.db.ref('week/' + item.id).set(copy);
+    return this.db.ref('week/' + item.id).set(copy);
   };
   LiveStore.prototype.updateWeekItem = function (id, patch) {
-    this.db.ref('week/' + id).update(patch);
+    return this.db.ref('week/' + id).update(patch);
   };
   LiveStore.prototype.removeWeekItem = function (id) {
-    this.db.ref('week/' + id).remove();
+    return this.db.ref('week/' + id).remove();
   };
   LiveStore.prototype.addBaselineItem = function (item) {
     if (!this.user) return;
@@ -133,10 +132,10 @@
   };
   LiveStore.prototype.removeBaselineItem = function (id) {
     if (!this.user) return;
-    this.db.ref('baseline/' + id).remove();
+    return this.db.ref('baseline/' + id).remove();
   };
   LiveStore.prototype.resetWeek = function () {
-    this.db.ref('week').remove();
+    return this.db.ref('week').remove();
   };
 
   window.GroceryStore = isLive ? new LiveStore() : new DemoStore();
