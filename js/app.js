@@ -589,7 +589,8 @@
     var ae = document.activeElement;
     var keepNote = ae && ae.classList && ae.classList.contains('note-input')
       ? { id: ae.dataset.weekId, value: ae.value, start: ae.selectionStart } : null;
-    state = next;
+    state = next || {};
+    state.week = state.week || []; state.baseline = state.baseline || []; state.expenses = state.expenses || [];
     var open = state.week.filter(function (i) { return !i.done; });
     var done = state.week.filter(function (i) { return i.done; });
     open.sort(function(a,b){ return catOf(a.name)-catOf(b.name); });
@@ -734,6 +735,7 @@
     if (!canReset()) return;
     if (!state.week.length) { toast(t('weekEmptyToast')); return; }
     if (confirm(t('confirmReset'))) {
+      state.week = []; render(state);
       store.resetWeek();
       toast(t('newWeekStarted'));
     }
@@ -786,7 +788,7 @@
     navigator.serviceWorker.addEventListener('controllerchange', function () {
       if (hadController) location.reload(); // new version took over: update instantly
     });
-    navigator.serviceWorker.register('sw.js?v=48', { updateViaCache: 'none' }).then(function (reg) {
+    navigator.serviceWorker.register('sw.js?v=49', { updateViaCache: 'none' }).then(function (reg) {
       reg.update();
       setInterval(function () { reg.update(); }, 60000);
       document.addEventListener('visibilitychange', function () {
