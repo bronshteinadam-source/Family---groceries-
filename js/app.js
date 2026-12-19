@@ -471,7 +471,7 @@
 
   function renderBaselineItem(item) {
     var li = el('li', 'chip');
-    var inWeek = canSeeList() ? Logic.findDuplicate(state.week, item.name) : null;
+    var inWeek = Logic.findDuplicate(state.week, item.name);
     if (inWeek) li.classList.add('selected');
     li.addEventListener('click', function (e) { if (e.target.tagName !== 'BUTTON' && e.target.type !== 'checkbox') check.click(); });
     var check = document.createElement('input');
@@ -479,8 +479,7 @@
     check.checked = !!inWeek;
     check.setAttribute('aria-label', 'Add ' + item.name + ' to this week');
     check.addEventListener('change', function () {
-      if (!canSeeList()) { if (addToWeek(item.name)) toast('✓'); check.checked = false; return; }
-      if (check.checked) addToWeek(item.name);
+      if (check.checked) { if (!addToWeek(item.name)) check.checked = false; }
       else if (inWeek) store.removeWeekItem(inWeek.id);
     });
     li.appendChild(check);
@@ -488,6 +487,22 @@
     var name = el('span', 'item-name', iconFor(item.name) + ' ' + displayName(item.name));
     name.dir = 'auto';
     li.appendChild(name);
+
+    if (inWeek && !editingBaseline) {
+      var qty = el('span', 'qty');
+      var minus = el('button', '', '−'); minus.type = 'button';
+      var val = el('span', 'qty-value', '×' + (inWeek.qty || 1));
+      var plus = el('button', '', '+'); plus.type = 'button';
+      minus.addEventListener('click', function (e) { e.stopPropagation();
+        var q = (inWeek.qty || 1) - 1;
+        if (q < 1) store.removeWeekItem(inWeek.id); else store.updateWeekItem(inWeek.id, { qty: q });
+      });
+      plus.addEventListener('click', function (e) { e.stopPropagation();
+        store.updateWeekItem(inWeek.id, { qty: Math.min(99, (inWeek.qty || 1) + 1) });
+      });
+      qty.appendChild(minus); qty.appendChild(val); qty.appendChild(plus);
+      li.appendChild(qty);
+    }
 
     if (editingBaseline) {
       var remove = el('button', 'remove-btn', '×');
