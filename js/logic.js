@@ -1,0 +1,106 @@
+// Pure logic for Family Groceries: normalization, synonyms, dedupe.
+// Works in the browser (window.GroceryLogic) and in Node (module.exports).
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.GroceryLogic = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  // Hebrew/English synonyms -> canonical English key.
+  var SYNONYMS = {
+    'milk': 'milk', 'חלב': 'milk',
+    'egg': 'eggs', 'eggs': 'eggs', 'ביצה': 'eggs', 'ביצים': 'eggs',
+    'bread': 'bread', 'לחם': 'bread',
+    'cheese': 'cheese', 'גבינה': 'cheese', 'גבינות': 'cheese',
+    'yogurt': 'yogurt', 'yoghurt': 'yogurt', 'יוגורט': 'yogurt',
+    'chicken': 'chicken', 'עוף': 'chicken',
+    'rice': 'rice', 'אורז': 'rice',
+    'pasta': 'pasta', 'פסטה': 'pasta',
+    'tomato': 'tomatoes', 'tomatoes': 'tomatoes',
+    'עגבנייה': 'tomatoes', 'עגבניה': 'tomatoes', 'עגבניות': 'tomatoes',
+    'cucumber': 'cucumbers', 'cucumbers': 'cucumbers',
+    'מלפפון': 'cucumbers', 'מלפפונים': 'cucumbers',
+    'onion': 'onions', 'onions': 'onions', 'בצל': 'onions',
+    'potato': 'potatoes', 'potatoes': 'potatoes',
+    'תפוח אדמה': 'potatoes', 'תפוחי אדמה': 'potatoes',
+    'apple': 'apples', 'apples': 'apples', 'תפוח': 'apples', 'תפוחים': 'apples',
+    'banana': 'bananas', 'bananas': 'bananas', 'בננה': 'bananas', 'בננות': 'bananas',
+    'coffee': 'coffee', 'קפה': 'coffee',
+    'toilet paper': 'toilet paper', 'נייר טואלט': 'toilet paper',
+    'dish soap': 'dish soap', 'סבון כלים': 'dish soap',
+    'laundry detergent': 'laundry detergent', 'אבקת כביסה': 'laundry detergent',
+    'butter': 'butter', 'חמאה': 'butter',
+    'sugar': 'sugar', 'סוכר': 'sugar',
+    'salt': 'salt', 'מלח': 'salt',
+    'flour': 'flour', 'קמח': 'flour',
+    'oil': 'oil', 'שמן': 'oil',
+    'water': 'water', 'מים': 'water',
+    'hummus': 'hummus', 'חומוס': 'hummus',
+    'tahini': 'tahini', 'טחינה': 'tahini',
+    'pita': 'pita', 'פיתה': 'pita', 'פיתות': 'pita',
+    'meat': 'meat', 'בשר': 'meat',
+    'fish': 'fish', 'דג': 'fish', 'דגים': 'fish',
+    'carrot': 'carrots', 'carrots': 'carrots', 'גזר': 'carrots',
+    'pepper': 'peppers', 'peppers': 'peppers', 'פלפל': 'peppers', 'פלפלים': 'peppers',
+    'lemon': 'lemons', 'lemons': 'lemons', 'לימון': 'lemons', 'לימונים': 'lemons',
+    'orange': 'oranges', 'oranges': 'oranges', 'תפוז': 'oranges', 'תפוזים': 'oranges',
+    'garlic': 'garlic', 'שום': 'garlic',
+    'honey': 'honey', 'דבש': 'honey',
+    'chocolate': 'chocolate', 'שוקולד': 'chocolate',
+    'shampoo': 'shampoo', 'שמפו': 'shampoo',
+    'toothpaste': 'toothpaste', 'משחת שיניים': 'toothpaste',
+    'paper towels': 'paper towels', 'מגבות נייר': 'paper towels',
+    'trash bags': 'trash bags', 'שקיות זבל': 'trash bags'
+  };
+
+  function normalizeName(name) {
+    return String(name == null ? '' : name)
+      .trim()
+      .toLowerCase()
+      .replace(/[.,!?;:'"()\[\]{}\/\\|@#$%^&*_+=<>~`-]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  // Canonical dedupe key for an item name.
+  function itemKey(name) {
+    var n = normalizeName(name);
+    if (!n) return '';
+    if (SYNONYMS[n]) return SYNONYMS[n];
+    // Try stripping a trailing plural "s" for unknown English words.
+    if (n.length > 3 && n.endsWith('s')) {
+      var singular = n.slice(0, -1);
+      if (SYNONYMS[singular]) return SYNONYMS[singular];
+    }
+    return n;
+  }
+
+  // items: array of {name, ...}. Returns existing item with same key or null.
+  function findDuplicate(items, name) {
+    var key = itemKey(name);
+    if (!key) return null;
+    for (var i = 0; i < items.length; i++) {
+      if (itemKey(items[i].name) === key) return items[i];
+    }
+    return null;
+  }
+
+  function isDuplicate(items, name) {
+    return findDuplicate(items, name) !== null;
+  }
+
+  var DEFAULT_BASELINE = [
+    'Milk', 'Eggs', 'Bread', 'Cheese', 'Yogurt', 'Chicken', 'Rice', 'Pasta',
+    'Tomatoes', 'Cucumbers', 'Onions', 'Potatoes', 'Apples', 'Bananas',
+    'Coffee', 'Toilet paper', 'Dish soap', 'Laundry detergent'
+  ];
+
+  return {
+    SYNONYMS: SYNONYMS,
+    normalizeName: normalizeName,
+    itemKey: itemKey,
+    findDuplicate: findDuplicate,
+    isDuplicate: isDuplicate,
+    DEFAULT_BASELINE: DEFAULT_BASELINE
+  };
+});

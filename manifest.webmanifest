@@ -1,0 +1,18 @@
+{
+  "background_color": "#f6f8f6",
+  "description": "One shared weekly grocery list for the whole family. Baseline checkboxes, add anything, no duplicates.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "icons/icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "name": "Family Groceries",
+  "scope": ".",
+  "short_name": "Groceries",
+  "start_url": ".",
+  "theme_color": "#1e7d46"
+}

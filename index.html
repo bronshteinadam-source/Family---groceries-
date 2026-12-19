@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e7d46">
+<title>Family Groceries</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header">
+  <h1>Family Groceries</h1>
+  <span id="mode-badge" class="badge">…</span>
+</header>
+
+<div id="auth-bar" class="auth-bar" hidden>
+  <span id="auth-status"></span>
+  <button id="auth-button" type="button">Sign in with Google</button>
+</div>
+
+<main>
+  <section aria-labelledby="week-heading">
+    <div class="section-head">
+      <h2 id="week-heading">This week</h2>
+      <button id="reset-week" type="button" class="ghost danger">New week</button>
+    </div>
+    <form id="add-form" autocomplete="off">
+      <input id="add-input" type="text" dir="auto" maxlength="60"
+             placeholder="Add something else… (e.g. birthday candles)"
+             aria-label="Add an item">
+      <button type="submit" class="primary">Add</button>
+    </form>
+    <p id="toast" role="status" aria-live="polite"></p>
+    <ul id="week-list" class="item-list"></ul>
+    <p id="week-empty" class="empty">Nothing yet — tick things from the baseline below, or add your own.</p>
+
+    <h3 id="done-heading" hidden>Done</h3>
+    <ul id="done-list" class="item-list done"></ul>
+  </section>
+
+  <section aria-labelledby="baseline-heading">
+    <div class="section-head">
+      <h2 id="baseline-heading">Baseline — every week</h2>
+      <button id="edit-baseline" type="button" class="ghost">Edit</button>
+    </div>
+    <p class="hint">Tap a checkbox to put it on this week's list. Tap again to take it off.</p>
+    <ul id="baseline-list" class="item-list"></ul>
+    <form id="baseline-add-form" autocomplete="off" hidden>
+      <input id="baseline-add-input" type="text" dir="auto" maxlength="60"
+             placeholder="New baseline item…" aria-label="New baseline item">
+      <button type="submit" class="primary">Add to baseline</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>Free &amp; open source · <span id="footer-mode"></span></p>
+</footer>
+
+<script src="firebase-config.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

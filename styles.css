@@ -1,0 +1,105 @@
+:root {
+  --green: #1e7d46;
+  --green-dark: #155c33;
+  --bg: #f6f8f6;
+  --card: #ffffff;
+  --text: #1a2420;
+  --muted: #63736a;
+  --border: #dde5de;
+  --danger: #b3261e;
+  --flash: #fff3b0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+.app-header {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 1rem 1.1rem 0.4rem;
+  max-width: 640px; margin: 0 auto;
+}
+.app-header h1 { font-size: 1.45rem; margin: 0; }
+.badge {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em;
+  text-transform: uppercase; padding: 0.2rem 0.55rem; border-radius: 999px;
+  background: #e3efe6; color: var(--green-dark);
+}
+.badge.demo { background: #fdeec9; color: #7a5b00; }
+.auth-bar {
+  max-width: 640px; margin: 0.4rem auto 0; padding: 0.5rem 1.1rem;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  color: var(--muted); font-size: 0.9rem;
+}
+main { max-width: 640px; margin: 0 auto; padding: 0.4rem 1.1rem 2rem; }
+section { margin-top: 1.2rem; }
+.section-head { display: flex; justify-content: space-between; align-items: center; }
+h2 { font-size: 1.1rem; margin: 0.4rem 0; }
+h3 { font-size: 0.95rem; color: var(--muted); margin: 1rem 0 0.3rem; }
+.hint { color: var(--muted); font-size: 0.88rem; margin: 0.2rem 0 0.6rem; }
+.empty { color: var(--muted); padding: 0.8rem 0.2rem; }
+
+form { display: flex; gap: 0.5rem; margin: 0.6rem 0; }
+input[type="text"] {
+  flex: 1; min-width: 0; font-size: 1.05rem; padding: 0.8rem 0.9rem;
+  border: 1.5px solid var(--border); border-radius: 12px; background: var(--card);
+}
+input[type="text"]:focus { outline: 2px solid var(--green); border-color: var(--green); }
+button {
+  font-size: 1rem; font-weight: 600; border-radius: 12px; cursor: pointer;
+  border: 1.5px solid var(--border); background: var(--card); color: var(--text);
+  padding: 0.8rem 1.1rem; min-height: 52px;
+}
+button.primary { background: var(--green); border-color: var(--green); color: #fff; }
+button.primary:active { background: var(--green-dark); }
+button.ghost { min-height: 44px; padding: 0.45rem 0.9rem; font-size: 0.92rem; }
+button.danger { color: var(--danger); }
+#auth-button { min-height: 44px; padding: 0.45rem 0.9rem; font-size: 0.92rem; }
+
+#toast { min-height: 1.3em; margin: 0.2rem 0; color: var(--green-dark); font-weight: 600; }
+
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-list li {
+  display: flex; align-items: center; gap: 0.7rem;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 0.45rem 0.7rem; margin-bottom: 0.45rem;
+  min-height: 58px;
+}
+.item-list li.flash { animation: flash 1.4s ease; }
+@keyframes flash {
+  0%, 60% { background: var(--flash); }
+  100% { background: var(--card); }
+}
+.item-list input[type="checkbox"] {
+  width: 30px; height: 30px; flex: none; accent-color: var(--green); cursor: pointer;
+}
+.item-name { flex: 1; font-size: 1.08rem; overflow-wrap: anywhere; }
+.done .item-name, li.bought .item-name {
+  text-decoration: line-through; color: var(--muted);
+}
+.added-by { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
+.qty { display: flex; align-items: center; gap: 0.15rem; }
+.qty button {
+  min-height: 40px; min-width: 40px; padding: 0.2rem 0.45rem;
+  font-size: 1.15rem; border-radius: 10px;
+}
+.qty .qty-value { min-width: 2.2em; text-align: center; font-weight: 700; }
+.remove-btn {
+  min-height: 44px; min-width: 44px; padding: 0.2rem;
+  border: none; background: none; color: var(--danger); font-size: 1.25rem;
+}
+footer {
+  max-width: 640px; margin: 0 auto; padding: 0 1.1rem 2rem;
+  color: var(--muted); font-size: 0.85rem; text-align: center;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121714; --card: #1c2420; --text: #e8efea; --muted: #9db3a6;
+    --border: #2c3831; --flash: #5c4d00;
+  }
+  .badge { background: #1d3a28; color: #9fe3b6; }
+  .badge.demo { background: #4a3d10; color: #ffd970; }
+}

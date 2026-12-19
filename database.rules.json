@@ -1,0 +1,34 @@
+{
+  "rules": {
+    // Access: the owner email below, plus anyone the owner adds under
+    // /access/members (key = email with "." replaced by ",", value = true).
+    // Replace you@example.com with the owner's Google email before publishing.
+    ".read": false,
+    ".write": false,
+
+    "access": {
+      "members": {
+        ".read": "auth != null && (auth.token.email == 'you@example.com' || root.child('access/members').child(auth.token.email.replace('.', ',')).val() == true)",
+        ".write": "auth != null && auth.token.email == 'you@example.com'"
+      }
+    },
+
+    "baseline": {
+      ".read": "auth != null && (auth.token.email == 'you@example.com' || root.child('access/members').child(auth.token.email.replace('.', ',')).val() == true)",
+      "$id": {
+        ".write": "auth != null && (auth.token.email == 'you@example.com' || root.child('access/members').child(auth.token.email.replace('.', ',')).val() == true)",
+        ".validate": "newData.hasChildren(['name']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 60",
+        "$other": { ".validate": "newData.isNumber()" }
+      }
+    },
+
+    "week": {
+      ".read": "auth != null && (auth.token.email == 'you@example.com' || root.child('access/members').child(auth.token.email.replace('.', ',')).val() == true)",
+      "$id": {
+        ".write": "auth != null && (auth.token.email == 'you@example.com' || root.child('access/members').child(auth.token.email.replace('.', ',')).val() == true)",
+        ".validate": "!newData.exists() || (newData.hasChildren(['name']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 60 && (!newData.hasChild('qty') || (newData.child('qty').isNumber() && newData.child('qty').val() >= 1 && newData.child('qty').val() <= 99)) && (!newData.hasChild('done') || newData.child('done').isBoolean()) && (!newData.hasChild('addedBy') || (newData.child('addedBy').isString() && newData.child('addedBy').val().length <= 60)))",
+        "$other": { ".validate": true }
+      }
+    }
+  }
+}

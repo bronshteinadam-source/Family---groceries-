@@ -1,0 +1,1 @@
+{"database":{"rules":"database.rules.json"},"hosting":{"headers":[{"headers":[{"key":"Cache-Control","value":"no-cache"}],"source":"sw.js"},{"headers":[{"key":"Cache-Control","value":"no-cache"}],"source":"**/*.@(js|css|html)"}],"ignore":["firebase.json","database.rules.json","README.md","LICENSE","test/**","**/.*","**/node_modules/**"],"public":"."}}
