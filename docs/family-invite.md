@@ -5,7 +5,7 @@ Hi everyone — I made us a shared grocery app 🛒
 Open this link, sign in with your Google account once, then tap
 "Add to Home Screen" so it sits on your phone like a normal app:
 
-APP_LINK_HERE
+https://family-groceries-a2e30.web.app
 
 How it works:
 - The usual groceries are always there as checkboxes — tap what we need this week.
@@ -23,7 +23,7 @@ That's it — no account to create, it's free.
 потом нажмите «Добавить на главный экран» — и приложение будет
 на телефоне, как обычное:
 
-APP_LINK_HERE
+https://family-groceries-a2e30.web.app
 
 Всё просто:
 - Обычные продукты всегда на экране — нажмите на квадратик, что нужно на этой неделе.
