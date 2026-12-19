@@ -315,7 +315,7 @@
     [['מלפפון','cucumber','огурец','огурц'],'🥒'],[['גזר','carrot','морков'],'🥕'],[['בצל','onion','лук'],'🧅'],
     [['שום','garlic','чеснок'],'🧄'],[['פלפל','pepper','перец'],'🫑'],[['חסה','lettuce','салат'],'🥬'],
     [['כרוב','cabbage','капуст'],'🥬'],[['פטריות','mushroom','гриб'],'🍄'],[['תירס','corn','кукуруз'],'🌽'],
-    [['אבוקדו','avocado','авокадо'],'🥑'],[['לימון','lemon','лимон'],'🍋'],[['תפוז','orange','апельсин'],'🍊'],
+    [['אבוקדו','avocado','авокадо'],'🥑'],[['לימון','lemon','лимон'],'🍋'],[['תפוז','קלמנטינ','מנדרינ','פומל','אשכולי','orange','апельсин'],'🍊'],
     [['בננה','banana','банан'],'🍌'],[['תפוח','apple','яблок'],'🍎'],[['ענבים','grape','виноград'],'🍇'],
     [['אבטיח','watermelon','арбуз'],'🍉'],[['תות','strawberr','клубник'],'🍓'],[['מנגו','mango','манго'],'🥭'],
     [['אננס','pineapple','ананас'],'🍍'],[['אפרסק','peach','персик'],'🍑'],[['רימון','pomegranate','гранат'],'🍎'],
@@ -531,7 +531,7 @@
 
 
   var CATS = [
-    {id:'veg', label:{he:'🥦 ירקות ופירות',ru:'🥦 Овощи и фрукты'}, words:['pumpkin','sweet potato','cucumber','mint','red pepper','mushroom','orange','cabbage','potato','guava','pomegranate','tomato','lettuce','fruit','דלעת','בטטה','מלפפון','נענע','פלפל','פטריות','תפוז','כרוב','תפוח אדמה','גויאבה','רימון','עגבני','חסה','פירות','тыкв','батат','огурец','огурц','мят','перец','гриб','апельсин','капуст','картоф','гуав','гранат','помидор','салат','фрукт','овощ','ירק','גזר','בצל','שום','חציל','קישוא','סלק','ברוקולי','כרובית','אפונה','תירס','אבוקדו','לימון','בננה','תפוח','ענבים','אבטיח','תות','אננס','אפרסק','אגס','שזיף','דובדבן','מלון','קיווי','морков','лук','чеснок','баклажан','кабачок','свёкл','брокколи','горох','кукуруз','авокадо','лимон','банан','яблок','виноград','арбуз','клубник','ананас','персик','груш','слив','вишн','дын','киви']},
+    {id:'veg', label:{he:'🥦 ירקות ופירות',ru:'🥦 Овощи и фрукты'}, words:['pumpkin','sweet potato','cucumber','mint','red pepper','mushroom','orange','cabbage','potato','guava','pomegranate','tomato','lettuce','fruit','דלעת','בטטה','מלפפון','נענע','פלפל','פטריות','תפוז','קלמנטינ','מנדרינ','פומל','אשכולי','כרוב','תפוח אדמה','גויאבה','רימון','עגבני','חסה','פירות','тыкв','батат','огурец','огурц','мят','перец','гриб','апельсин','капуст','картоф','гуав','гранат','помидор','салат','фрукт','овощ','ירק','גזר','בצל','שום','חציל','קישוא','סלק','ברוקולי','כרובית','אפונה','תירס','אבוקדו','לימון','בננה','תפוח','ענבים','אבטיח','תות','אננס','אפרסק','אגס','שזיף','דובדבן','מלון','קיווי','морков','лук','чеснок','баклажан','кабачок','свёкл','брокколи','горох','кукуруз','авокадо','лимон','банан','яблок','виноград','арбуз','клубник','ананас','персик','груш','слив','вишн','дын','киви']},
     {id:'dairy', label:{he:'🥛 חלב וביצים',ru:'🥛 Молочное и яйца'}, words:['milk','egg','cheese','yogurt','butter','חלב','ביצ','גבינה','יוגורט','חמאה','שמנת','קוטג','молоко','яйц','сыр','йогурт','сливк','творог','сметан','שוקו']},
     {id:'meat', label:{he:'🥩 בשר ודגים',ru:'🥩 Мясо и рыба'}, words:['meat','asado','chicken','fish','בשר','אסאדו','עוף','דג','הודו','כבש','שניצל','קבב','נקניק','טונה','סלמון','мясо','асадо','куриц','рыб','индейк','баранин','шницель','кебаб','колбас','тунец','лосось']},
     {id:'frozen', label:{he:'🧊 קפואים',ru:'🧊 Заморозка'}, words:['frozen','ravioli','מנגו קפוא','רביולי','גלידה','заморожен','равиоли','морожен','пельмен','כיסונים']},
@@ -585,6 +585,24 @@
     });
     knownBaseline = ids;
     els.baselineList.replaceChildren.apply(els.baselineList, nodes);
+    if (pendingFly) {
+      var flyNode = els.baselineList.querySelector('.new-item');
+      if (flyNode) {
+        var r = flyNode.getBoundingClientRect();
+        var dx = pendingFly.x - (r.left + r.width/2);
+        var dy = pendingFly.y - (r.top + r.height/2);
+        flyNode.style.transition = 'none';
+        flyNode.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(.6)';
+        flyNode.style.opacity = '.4';
+        flyNode.style.zIndex = '50';
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){
+          flyNode.style.transition = 'transform .75s cubic-bezier(.25,1.2,.35,1), opacity .75s';
+          flyNode.style.transform = '';
+          flyNode.style.opacity = '';
+        }); });
+        pendingFly = null;
+      }
+    }
     renderExpenses();
     if (keepNote) {
       var n = els.baselineList.querySelector('.note-input[data-week-id="' + keepNote.id + '"]');
@@ -651,6 +669,8 @@
     if (dup) { toast(t('alreadyBaseline') + displayName(dup.name)); return; }
     if (store.mode !== 'demo' && !store.user) { toast(t('signIn') + ' 👆'); window.scrollTo({top:0,behavior:'smooth'}); return; }
     var newId = store.uid();
+    var fromRect = els.baselineAddInput.getBoundingClientRect();
+    pendingFly = { id: newId, x: fromRect.left + fromRect.width/2, y: fromRect.top + fromRect.height/2 };
     glowing[newId] = true;
     setTimeout(function(){ delete glowing[newId]; render(state); }, 8000);
     setTimeout(function(){ var n=els.baselineList.querySelector('.new-item'); if(n) n.scrollIntoView({behavior:'smooth',block:'center'}); }, 450);
