@@ -24,11 +24,7 @@
 </div>
 
 <main>
-  <section id="week-section" aria-labelledby="week-heading">
-    <div class="section-head">
-      <h2 id="week-heading">This week</h2>
-      <button id="reset-week" type="button" class="ghost danger">New week</button>
-    </div>
+  <section id="add-section">
     <form id="add-form" autocomplete="off">
       <input id="add-input" type="text" dir="auto" maxlength="60"
              placeholder="Add something else… (e.g. birthday candles)"
@@ -36,6 +32,12 @@
       <button type="submit" class="primary" id="add-button">Add</button>
     </form>
     <p id="toast" role="status" aria-live="polite"></p>
+  </section>
+  <section id="week-section" aria-labelledby="week-heading">
+    <div class="section-head">
+      <h2 id="week-heading">This week</h2>
+      <button id="reset-week" type="button" class="ghost danger">New week</button>
+    </div>
     <ul id="week-list" class="item-list"></ul>
     <p id="week-empty" class="empty">Nothing yet — tick things from the baseline below, or add your own.</p>
 

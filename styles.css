@@ -55,3 +55,10 @@ li.flash{animation:flash 1.4s ease}
 @keyframes flash{0%,60%{background:#fff3c4}100%{background:var(--card)}}
 @media (min-width:560px){#baseline-list{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:380px){.added-by{display:none}body{font-size:16px}}
+/* polish + plus only after typing */
+body{background:radial-gradient(600px 300px at 85% -60px,#ffe9b8,transparent),radial-gradient(500px 280px at 0% 120px,#d9f2df,transparent),linear-gradient(180deg,#fdf8ec,#f7f3ea 240px);min-height:100vh}
+form button.primary{opacity:0;transform:scale(.6);pointer-events:none;transition:all .18s ease;width:0;margin-inline-start:-10px}
+form button.primary.show{opacity:1;transform:scale(1);pointer-events:auto;width:56px;margin-inline-start:0}
+#add-section{margin-top:18px}
+#baseline-list li.chip{background:linear-gradient(180deg,#fff,#fffdf6)}
+.item-list li{transition:transform .12s ease,box-shadow .12s ease}

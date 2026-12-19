@@ -509,9 +509,16 @@
   }
 
   // ── Events ────────────────────────────────────────────────────────────────
+  function watchPlus(input, btn){
+    function upd(){ btn.classList.toggle('show', input.value.trim().length>0); }
+    input.addEventListener('input', upd); upd();
+    return upd;
+  }
+  var updAddPlus = watchPlus(els.addInput, $('add-button'));
+  var updBasePlus = watchPlus(els.baselineAddInput, $('baseline-add-button'));
   els.addForm.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (addToWeek(els.addInput.value)) els.addInput.value = '';
+    if (addToWeek(els.addInput.value)) { els.addInput.value = ''; updAddPlus(); }
     els.addInput.focus();
   });
   els.baselineAddForm.addEventListener('submit', function (e) {
@@ -522,7 +529,7 @@
     if (dup) { toast(t('alreadyBaseline') + displayName(dup.name)); return; }
     if (store.mode !== 'demo' && !store.user) { toast(t('signIn') + ' 👆'); window.scrollTo({top:0,behavior:'smooth'}); return; }
     store.addBaselineItem({ id: store.uid(), name: clean });
-    els.baselineAddInput.value = '';
+    els.baselineAddInput.value = ''; updBasePlus();
     toast('✓ ' + clean);
   });
   els.editBaseline.addEventListener('click', function () {
