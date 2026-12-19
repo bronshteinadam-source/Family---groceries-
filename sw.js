@@ -1,7 +1,7 @@
 // Offline app shell. The list itself comes from Firebase (live) or
 // localStorage (demo); this only caches the static files so the app
 // opens instantly and works in a supermarket with bad reception.
-var CACHE = 'family-groceries-v43';
+var CACHE = 'family-groceries-v45';
 var SHELL = [
   '.', 'index.html', 'styles.css',
   'firebase-config.js', 'js/logic.js', 'js/store.js', 'js/app.js',
