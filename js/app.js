@@ -379,6 +379,8 @@
 
   var RESET_ALLOWED = ['bronshtein.adam@gmail.com','bronshtein.aa@gmail.com'];
   function canSeeList(){ return canReset(); }
+  function canEdit(){ var allowed=['bronshtein.adam@gmail.com','bronshtein.aa@gmail.com','bronshtein.a@gmail.com'];
+    return store.mode==='demo' || (store.user && allowed.indexOf((store.user.email||'').toLowerCase())>=0); }
   function canReset(){ return store.mode==='demo' || (store.user && RESET_ALLOWED.indexOf((store.user.email||'').toLowerCase())>=0); }
   function myName() {
     return (store.user && store.user.displayName) || t('you');
@@ -534,7 +536,9 @@
     els.baselineAddInput.value = ''; updBasePlus();
     toast('✓ ' + clean);
   });
+  els.editBaseline.hidden = true;
   els.editBaseline.addEventListener('click', function () {
+    if (!canEdit()) return;
     editingBaseline = !editingBaseline;
     els.editBaseline.textContent = editingBaseline ? t('done') : t('edit');
     els.baselineAddForm.hidden = !editingBaseline;
@@ -571,6 +575,8 @@
       els.authButton.textContent = user ? t('signOut') : t('signIn');
       els.resetWeek.hidden = !canReset();
       $('week-section').hidden = !canSeeList();
+      els.editBaseline.hidden = !canEdit();
+      if (!canEdit()) { editingBaseline=false; els.baselineAddForm.hidden=true; }
       render(state);
     });
   }
