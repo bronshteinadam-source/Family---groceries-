@@ -616,9 +616,11 @@
     toast('✓ ' + clean);
     if (res && res.catch) res.catch(function(){ toast('❌ ' + clean); els.baselineAddInput.value = clean; updBasePlus(); });
   });
-  els.editBaseline.hidden = true;
   els.editBaseline.addEventListener('click', function () {
-    if (!canEdit()) return;
+    if (!canEdit()) {
+      toast(store.user ? ('🔒 ' + (store.user.email || '')) : t('signIn') + ' 👆');
+      return;
+    }
     editingBaseline = !editingBaseline;
     els.editBaseline.textContent = editingBaseline ? t('done') : t('edit');
     els.baselineAddForm.hidden = !editingBaseline;
@@ -655,8 +657,7 @@
       els.authButton.textContent = user ? t('signOut') : t('signIn');
       els.resetWeek.hidden = !canReset();
       $('week-section').hidden = !canSeeList();
-      els.editBaseline.hidden = !canEdit();
-      if (!canEdit()) { editingBaseline=false; els.baselineAddForm.hidden=true; }
+      if (!canEdit()) { editingBaseline=false; els.baselineAddForm.hidden=true; els.editBaseline.textContent=t('edit'); }
       render(state);
     });
   }
