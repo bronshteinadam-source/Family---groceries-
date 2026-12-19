@@ -788,7 +788,7 @@
     navigator.serviceWorker.addEventListener('controllerchange', function () {
       if (hadController) location.reload(); // new version took over: update instantly
     });
-    navigator.serviceWorker.register('sw.js?v=49', { updateViaCache: 'none' }).then(function (reg) {
+    navigator.serviceWorker.register('sw.js?v=50', { updateViaCache: 'none' }).then(function (reg) {
       reg.update();
       setInterval(function () { reg.update(); }, 60000);
       document.addEventListener('visibilitychange', function () {
